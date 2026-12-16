@@ -14,25 +14,26 @@
 <meta property="og:url" content="https://howtostopjunkmail.org/tools/mailer-directory/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --forest:      #1a3a2a;
   --forest-mid:  #2d5a42;
-  --forest-lite: #3d7a58;
+  --forest-lite: #1f6b45;
   --sage:        #7aab8e;
   --sage-light:  #b8d4c4;
-  --cream:       #f5f0e8;
-  --cream-dark:  #e8e0d0;
-  --parchment:   #ede6d8;
+  --cream:       #ffffff;
+  --cream-dark:  #eef2ec;
+  --parchment:   #eef2ec;
   --ink:         #1a1a18;
-  --charcoal:    #2e2e2c;
-  --mid:         #5a5a55;
-  --muted:       #8a8a82;
-  --rule:        #d4ccbc;
+  --charcoal:    #20241f;
+  --mid:         #555c55;
+  --muted:       #555c55;
+  --rule:        #d5dbd3;
   --gold:        #c8a84b;
   --gold-light:  #e8cc7a;
-  --white:       #fdfaf5;
+  --white:       #ffffff;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -51,29 +52,29 @@ nav {
   align-items: center;
   justify-content: space-between;
   padding: 0 48px;
-  background: var(--forest);
+  background: var(--wash);
   border-bottom: 2px solid var(--gold);
 }
 
 .nav-logo {
-  font-family: 'Playfair Display', serif;
+  font-family:'Libre Franklin',sans-serif;
   font-size: 17px;
-  font-weight: 700;
-  color: var(--cream);
-  letter-spacing: 0.02em;
+  font-weight:800;
+  color:var(--forest);
+  
   cursor: pointer;
   text-decoration: none;
   line-height: 1.2;
   flex-shrink: 0;
 }
-.nav-logo span { color: var(--gold); }
-.nav-logo small { display: block; font-size: 9px; font-family: 'DM Mono', monospace; font-weight: 400; letter-spacing: 0.15em; color: var(--sage); text-transform: uppercase; }
+.nav-logo span { color:var(--green); }
+.nav-logo small { display: block; font-size:13px; font-family:'Libre Franklin',sans-serif; font-weight: 400;  color: var(--sage);  }
 /* MOBILE HAMBURGER */
 .nav-hamburger {
   display: none;
   background: none;
   border: none;
-  color: var(--cream);
+  color:var(--forest);
   font-size: 22px;
   cursor: pointer;
   padding: 0 4px;
@@ -86,11 +87,11 @@ nav {
 .nav-links { display: flex; gap: 0; list-style: none; align-items: center; }
 .nav-links > li { position: relative; }
 .nav-links > li > a {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:13px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  
+  
   color: var(--sage);
   text-decoration: none;
   cursor: pointer;
@@ -100,7 +101,7 @@ nav {
   white-space: nowrap;
 }
 .nav-links > li > a:hover,
-.nav-links > li:hover > a { color: var(--cream); }
+.nav-links > li:hover > a { color:var(--forest); }
 
 /* Dropdown panels */
 .nav-dropdown {
@@ -109,7 +110,7 @@ nav {
   top: 100%;
   left: 0;
   min-width: 220px;
-  background: var(--forest);
+  background: var(--wash);
   border: 1px solid rgba(200,168,75,0.25);
   border-top: 2px solid var(--gold);
   z-index: 600;
@@ -119,42 +120,40 @@ nav {
 
 .nav-dropdown a {
   display: block;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:13px;
+  
+  
   color: var(--sage);
   padding: 10px 20px;
   cursor: pointer;
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
-  white-space: nowrap;
-}
-.nav-dropdown a:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+  white-space: nowrap;font-weight:500;}
+.nav-dropdown a:hover { background: rgba(255,255,255,0.05); color:var(--forest); }
 .nav-dropdown-divider {
   border: none; border-top: 1px solid rgba(255,255,255,0.07);
   margin: 6px 0;
 }
 .nav-dropdown-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:13px;
+  
+  
   color: rgba(122,171,142,0.5);
-  padding: 8px 20px 4px;
-}
+  padding: 8px 20px 4px;font-weight:500;}
 
 /* CTA button */
 .nav-cta {
-  background: var(--gold) !important;
-  color: var(--forest) !important;
+  background: var(--forest) !important;
+  color:#fff;
   font-weight: 500 !important;
   padding: 9px 18px !important;
   margin-left: 8px;
   transition: background 0.2s !important;
   white-space: nowrap;
 }
-.nav-cta:hover { background: var(--gold-light) !important; }
+.nav-cta:hover { background: var(--green) !important; }
 
 /* Mobile: hide links */
 @media(max-width: 768px) {
@@ -163,12 +162,12 @@ nav {
 }
 
 /* HERO */
-.hero { background: var(--forest); padding: 56px 40px 48px; margin-top: 62px; }
+.hero { background: var(--wash); padding: 56px 40px 48px; margin-top: 62px; }
 .hero-inner { max-width: 1100px; margin: 0 auto; }
-.hero-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 16px; }
-.hero h1 em { color: var(--gold); font-style: italic; }
-.hero-lead { font-size: 17px; color: var(--sage-light); max-width: 580px; line-height: 1.7; margin-bottom: 32px; }
+.hero-tag { font-family:'Libre Franklin',sans-serif; font-size:13px;   color:var(--green); margin-bottom: 16px;font-weight:500;}
+.hero h1 { font-family:'Libre Franklin',sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight:800; color:var(--forest); line-height: 1.05; margin-bottom: 16px; }
+.hero h1 em { color:var(--green); font-style: italic; }
+.hero-lead { font-size: 17px; color:var(--forest); max-width: 580px; line-height: 1.7; margin-bottom: 32px; }
 
 /* SEARCH */
 .search-wrap { position: relative; max-width: 560px; }
@@ -185,27 +184,24 @@ nav {
 .search-input::placeholder { color: var(--muted); }
 .search-icon {
   position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
-  font-family: 'DM Mono', monospace; font-size: 12px; color: var(--mid); pointer-events: none;
-}
-.search-count { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--sage); margin-top: 10px; letter-spacing: 0.06em; }
+  font-family:'Libre Franklin',sans-serif; font-size:14px; color: var(--mid); pointer-events: none;font-weight:500;}
+.search-count { font-family:'Libre Franklin',sans-serif; font-size:13px; color: var(--sage); margin-top: 10px;font-weight:500;}
 
 /* MAIN LAYOUT */
 .page { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 28px 0 0; }
 .filter-btn {
-  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family:'Libre Franklin',sans-serif; font-size:13px;  
   padding: 6px 14px; border: 1px solid var(--rule); background: var(--white);
-  color: var(--mid); cursor: pointer; transition: all 0.15s;
-}
+  color: var(--mid); cursor: pointer; transition: all 0.15s;font-weight:500;}
 .filter-btn:hover { border-color: var(--forest-lite); color: var(--forest); }
 .filter-btn.active { background: var(--forest); color: var(--white); border-color: var(--forest); }
 
 /* DIRECTORY GRID */
 .directory { margin: 24px 0 80px; }
 .dir-section-label {
-  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted); padding: 20px 0 10px; border-top: 1px solid var(--rule); margin-top: 8px;
-}
+  font-family:'Libre Franklin',sans-serif; font-size:13px;  
+  color: var(--muted); padding: 20px 0 10px; border-top: 1px solid var(--rule); margin-top: 8px;font-weight:500;}
 .dir-section-label:first-child { border-top: none; }
 
 .mailer-card {
@@ -228,13 +224,12 @@ nav {
   display: flex; flex-direction: column; justify-content: center;
 }
 .mailer-name {
-  font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+  font-family:'Libre Franklin',sans-serif; font-size: 16px; font-weight:800;
   color: var(--forest); margin-bottom: 4px;
 }
 .mailer-category {
-  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted);
-}
+  font-family:'Libre Franklin',sans-serif; font-size:13px; 
+   color: var(--muted);font-weight:500;}
 
 .mailer-info-col {
   padding: 18px 24px;
@@ -242,9 +237,8 @@ nav {
 }
 .mailer-row { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
 .mailer-row-label {
-  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted); min-width: 80px; flex-shrink: 0;
-}
+  font-family:'Libre Franklin',sans-serif; font-size:13px; 
+   color: var(--muted); min-width: 80px; flex-shrink: 0;font-weight:500;}
 .mailer-row a { color: var(--forest-lite); font-size: 13px; word-break: break-all; }
 .mailer-row a:hover { text-decoration: underline; }
 .mailer-row span { color: var(--charcoal); font-size: 13px; }
@@ -256,44 +250,40 @@ nav {
   min-width: 140px;
 }
 .weeks-badge {
-  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
-  color: var(--mid); text-align: right;
-}
+  font-family:'Libre Franklin',sans-serif; font-size:13px; 
+  color: var(--mid); text-align: right;font-weight:500;}
 .weeks-badge strong { color: var(--ink); }
 .incogni-tag {
-  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.08em;
-  text-transform: uppercase; background: var(--forest); color: var(--sage-light);
-  padding: 3px 8px;
-}
+  font-family:'Libre Franklin',sans-serif; font-size:13px; 
+   background: var(--forest); color:#fff;
+  padding: 3px 8px;font-weight:500;}
 .verified-tag {
-  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--forest-lite);
-}
+  font-family:'Libre Franklin',sans-serif; font-size:13px; 
+   color: var(--forest-lite);font-weight:500;}
 
 /* NO RESULTS */
 .no-results {
   text-align: center; padding: 60px 20px; color: var(--muted);
-  font-family: 'DM Mono', monospace; font-size: 13px; display: none;
-}
+  font-family:'Libre Franklin',sans-serif; font-size:15px; display: none;font-weight:500;}
 
 /* AFFILIATE BANNER */
 .aff-banner {
-  background: var(--forest); padding: 28px 32px; margin: 32px 0;
+  background: var(--wash); padding: 28px 32px; margin: 32px 0;
   display: flex; align-items: center; gap: 28px; border-left: 4px solid var(--gold);
 }
 .aff-banner-text { flex: 1; }
-.aff-banner-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-.aff-banner-text p { font-size: 14px; color: var(--sage-light); line-height: 1.65; }
+.aff-banner-tag { font-family:'Libre Franklin',sans-serif; font-size:13px;   color:var(--green); margin-bottom: 8px;font-weight:500;}
+.aff-banner-text p { font-size: 14px; color:var(--forest); line-height: 1.65; }
 .aff-banner-cta {
-  background: var(--gold); color: var(--forest); font-family: 'DM Mono', monospace;
-  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--forest); color:#fff; font-family:'Libre Franklin',sans-serif;
+  font-size:13px;  
   padding: 12px 20px; white-space: nowrap; font-weight: 500; text-decoration: none;
   flex-shrink: 0;
 }
 
 /* FOOTER */
 footer {
-  background: var(--forest);
+  background: var(--wash);
   border-top: 3px solid var(--gold);
   padding: 72px 80px 44px;
 }
@@ -306,32 +296,31 @@ footer {
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .footer-logo {
-  font-family: 'Playfair Display', serif;
+  font-family:'Libre Franklin',sans-serif;
   font-size: 20px;
-  font-weight: 700;
-  color: var(--white);
+  font-weight:800;
+  color:var(--forest);
   margin-bottom: 6px;
   line-height: 1.2;
 }
-.footer-logo span { color: var(--gold); }
-.footer-logo small { display: block; font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 400; letter-spacing: 0.15em; color: var(--sage); text-transform: uppercase; margin-top: 3px; }
+.footer-logo span { color:var(--green); }
+.footer-logo small { display: block; font-family:'Libre Franklin',sans-serif; font-size:13px; font-weight: 400;  color: var(--sage);  margin-top: 3px; }
 .footer-tagline { font-size: 13px; color: var(--sage); line-height: 1.7; max-width: 300px; margin-top: 14px; }
 .footer-col h4 {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:13px;
+  
+  
   color: var(--sage);
   margin-bottom: 18px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
+  border-bottom: 1px solid rgba(255,255,255,0.08);font-weight:500;}
 .footer-col ul { list-style: none; }
 .footer-col ul li { margin-bottom: 10px; }
 .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: none; cursor: pointer; transition: color 0.15s; }
-.footer-col ul li a:hover { color: var(--cream); }
+.footer-col ul li a:hover { color:var(--forest); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
-.footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.2); }
+.footer-copy { font-family:'Libre Franklin',sans-serif; font-size:14px; color: rgba(255,255,255,0.2);font-weight:500;}
 .footer-disclaimer { font-size: 11px; color: rgba(255,255,255,0.2); max-width: 480px; text-align: right; line-height: 1.6; }
 
 @media (max-width: 768px) {
@@ -346,56 +335,26 @@ footer {
   .footer-disclaimer { text-align: left; max-width: 100%; }
 }
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body class="pg-tool">
 
-<nav>
-  <a class="nav-logo" href="/">
-    HowToStopJunkMail<span>.org</span>
-    <small>Free guides · Opt-out tools · Data removal</small>
-  </a>
-  <ul class="nav-links">
-    <li>
-      <a>Tools ▾</a>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-label">Free Tools</div>
-        <a href="/tools/opt-out-kit/">📋 Opt-Out Kit Generator</a>
-        <a href="/tools/identify-mail/">🔍 Identify Your Mail</a>
-        <a href="/tools/letter-generator/">✍️ Letter Generator</a>
-        <a href="/tools/savings-calculator/">🌳 Savings Calculator</a>
-        <a href="/tools/mailer-directory/" style="color:var(--gold);">📂 Mailer Directory</a>
-        <hr class="nav-dropdown-divider">
-        <div class="nav-dropdown-label">Paid — $3.99</div>
-        <a href="/tools/send-letter/" style="color:var(--gold);">✉️ We'll Mail It For You</a>
-      </div>
-    </li>
-    <li>
-      <a>Guides ▾</a>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-label">Opt-Out Guides</div>
-        <a href="/guides/how-to-stop-junk-mail/">How to Stop Junk Mail</a>
-        <a href="/guides/return-junk-mail-to-sender/">Return to Sender</a>
-        <a href="/guides/junk-mail-revenge/">Junk Mail Revenge</a>
-        <a href="/guides/stop-credit-card-mail/">Stop Credit Card Mail</a>
-        <a href="/guides/opt-out-services-compared/">Opt-Out Services Compared</a>
-        <a href="/guides/stop-junk-mail-deceased-person/">Stop Mail for Deceased</a>
-        <a href="/guides/stop-military-junk-mail/">Stop Military Junk Mail</a>
-        <a href="/guides/stop-political-junk-mail/">Stop Political Mail</a>
-        <a href="/guides/junk-mail-vs-spam/">Junk Mail vs. Spam</a>
-        <a href="/guides/can-you-recycle-junk-mail/">Can You Recycle Junk Mail?</a>
-        <hr class="nav-dropdown-divider">
-        <a href="/guides/" style="color:var(--sage);font-size:9px;">View All Guides →</a>
-      </div>
-    </li>
-    <li><a href="/tools/send-letter/" style="color:var(--gold);">✉️ Send a Letter</a></li>
-    <li><a href="/tools/opt-out-kit/" class="nav-cta">Get Started →</a></li>
-  </ul>
-<button class="nav-hamburger" onclick="this.closest('nav').querySelector('.nav-links').classList.toggle('open')" aria-label="Open menu">&#9776;</button>
-</nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/">HowToStopJunkMail<span>.org</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#paid">Paid services</a>
+      <a href="/about/">About</a>
+      <a class="btn" href="/tools/opt-out-kit/">Start the opt-out kit</a>
+    </nav>
+  </div>
+</header>
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Free Tool · 50+ Mailers</div>
+    <div class="hero-tag">Free Tool, 50+ Mailers</div>
     <h1>Mailer <em>Opt-Out</em> Directory</h1>
     <p class="hero-lead">Find the exact opt-out URL, phone number, and timeline for any company sending you junk mail. No signup required.</p>
     <div class="search-wrap">
@@ -420,10 +379,10 @@ footer {
 
   <div class="aff-banner">
     <div class="aff-banner-text">
-      <div class="aff-banner-tag">⭐ Skip the manual work — Affiliate Link</div>
-      <p><strong style="color:var(--white);">Incogni</strong> automatically sends opt-out requests to 180+ data brokers that feed these mailers their lists. Doing it manually for all of them takes an estimated 304 hours. Incogni repeats it quarterly. ~$7/month.</p>
+      <div class="aff-banner-tag">Skip the manual work, Affiliate Link</div>
+      <p><strong style="color:var(--forest);">Incogni</strong> automatically sends opt-out requests to 420+ data brokers that feed these mailers their lists. Doing it manually for all of them takes an estimated 304 hours. Incogni repeats it quarterly. It costs about $8 a month.</p>
     </div>
-    <a href="/go/incogni" target="_blank" rel="nofollow noopener" class="aff-banner-cta">Try Incogni →</a>
+    <a href="/go/incogni" target="_blank" rel="sponsored nofollow noopener" class="aff-banner-cta">See Incogni plans</a>
   </div>
 
   <div class="directory" id="directory">
@@ -431,26 +390,7 @@ footer {
   </div>
 </div>
 
-<footer>
-  <div class="footer-grid">
-    <div><div class="footer-logo">HowToStopJunkMail<span>.org</span><small>Free opt-out guides &amp; tools</small></div><p class="footer-tagline">Free guides and tools for reclaiming your mailbox and your privacy.</p></div>
-    <div class="footer-col"><h4>Other Tools</h4><ul>
-      <li><a href="/tools/opt-out-kit/">Opt-Out Kit</a></li>
-      <li><a href="/tools/identify-mail/">Mail Identifier</a></li>
-      <li><a href="/tools/letter-generator/">Letter Generator</a></li>
-      <li><a href="/tools/savings-calculator/">Savings Calculator</a></li>
-    </ul></div>
-    <div class="footer-col"><h4>Free Resources</h4><ul>
-      <li><a href="https://optoutprescreen.com" target="_blank" rel="nofollow noopener">OptOutPrescreen</a></li>
-      <li><a href="https://dmachoice.org" target="_blank" rel="nofollow noopener">DMAchoice</a></li>
-      <li><a href="https://catalogchoice.org" target="_blank" rel="nofollow noopener">CatalogChoice</a></li>
-    </ul></div>
-  </div>
-  <div class="footer-bottom">
-    <p class="footer-copy">&copy; <script>document.write(new Date().getFullYear())</script> HowToStopJunkMail.org</p>
-    <p class="footer-disclaimer">Incogni and DeleteMe links are affiliate links. Opt-out URLs verified periodically — if a link is broken, <a href="mailto:hello@howtostopjunkmail.org">let us know</a>.</p>
-  </div>
-</footer>
+
 
 <script>
 const MAILERS = [
@@ -463,22 +403,22 @@ const MAILERS = [
     weeks:12, incogni:true, note:"Call or visit Citi's privacy opt-out page" },
   { slug:"american-express", name:"American Express", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.americanexpress.com/en-us/company/privacy-center/", phone:"1-800-528-4800",
-    weeks:8, incogni:true, note:"Privacy Center → 'Limit Use of Personal Information'" },
+    weeks:8, incogni:true, note:"Privacy Center 'Limit Use of Personal Information'" },
   { slug:"chase", name:"Chase", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.chase.com/digital/resources/privacy-security", phone:"1-800-935-9935",
-    weeks:8, incogni:true, note:"Login → Profile → Privacy → Mail Preferences" },
+    weeks:8, incogni:true, note:"Login Profile Privacy Mail Preferences" },
   { slug:"discover", name:"Discover", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.discover.com/company/privacy/", phone:"1-800-347-2683",
-    weeks:8, incogni:true, note:"Privacy Center → Marketing opt-out" },
+    weeks:8, incogni:true, note:"Privacy Center Marketing opt-out" },
   { slug:"bank-of-america", name:"Bank of America", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.bankofamerica.com/privacy/privacy-opt-out.go", phone:"1-888-341-5000",
     weeks:8, incogni:true, note:"Direct opt-out form available without login" },
   { slug:"wells-fargo", name:"Wells Fargo", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.wellsfargo.com/privacy-security/privacy/", phone:"1-800-869-3557",
-    weeks:8, incogni:true, note:"Privacy → 'Limit Sharing' → postal mail opt-out" },
+    weeks:8, incogni:true, note:"Privacy 'Limit Sharing' postal mail opt-out" },
   { slug:"usaa", name:"USAA", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.usaa.com/inet/wc/bank-privacy-optout", phone:"1-800-531-8722",
-    weeks:6, incogni:false, note:"Members: login → Profile → Communication Preferences" },
+    weeks:6, incogni:false, note:"Members: login Profile Communication Preferences" },
   { slug:"navy-federal", name:"Navy Federal Credit Union", cat:"credit", catLabel:"Credit Cards",
     optUrl:"https://www.navyfederal.org/about/privacy.html", phone:"1-888-842-6328",
     weeks:6, incogni:false, note:"Call to request removal from marketing list" },
@@ -486,16 +426,16 @@ const MAILERS = [
   // TELECOM
   { slug:"xfinity-comcast", name:"Xfinity (Comcast)", cat:"telecom", catLabel:"Telecom",
     optUrl:"https://pc2.mypreferences.com/Comcast/OptOut/Default.aspx", phone:"1-800-934-6489",
-    weeks:12, incogni:true, note:"Direct opt-out form — no account needed" },
+    weeks:12, incogni:true, note:"Direct opt-out form, no account needed" },
   { slug:"att-directv", name:"AT&T / DirecTV", cat:"telecom", catLabel:"Telecom",
     optUrl:"https://www.att.com/privacy/privacy-policy/", phone:"1-800-288-2020",
-    weeks:10, incogni:true, note:"Privacy Policy → 'Your Privacy Choices' → Postal" },
+    weeks:10, incogni:true, note:"Privacy Policy 'Your Privacy Choices' Postal" },
   { slug:"spectrum", name:"Spectrum (Charter)", cat:"telecom", catLabel:"Telecom",
     optUrl:"https://www.spectrum.com/privacy-policy", phone:"1-855-707-7328",
     weeks:10, incogni:true, note:"Call customer service to opt out of marketing mail" },
   { slug:"t-mobile", name:"T-Mobile", cat:"telecom", catLabel:"Telecom",
     optUrl:"https://www.t-mobile.com/privacy-center/our-practices/privacy-policy", phone:"1-800-866-2453",
-    weeks:8, incogni:true, note:"Privacy Center → 'Do Not Sell or Share' applies to mail lists" },
+    weeks:8, incogni:true, note:"Privacy Center 'Do Not Sell or Share' applies to mail lists" },
   { slug:"verizon", name:"Verizon", cat:"telecom", catLabel:"Telecom",
     optUrl:"https://www.verizon.com/about/privacy/opt-out-forms", phone:"1-800-922-0204",
     weeks:8, incogni:true, note:"Opt-out forms page covers postal marketing" },
@@ -520,7 +460,7 @@ const MAILERS = [
   // RETAIL & CATALOGS
   { slug:"ll-bean", name:"L.L. Bean", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.llbean.com/llb/shop/512298", phone:"1-800-441-5713",
-    weeks:8, incogni:true, note:"Account → Communication Preferences → Uncheck postal" },
+    weeks:8, incogni:true, note:"Account Communication Preferences Uncheck postal" },
   { slug:"lands-end", name:"Lands' End", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.landsend.com/customerservice/catalog-removal/", phone:"1-800-963-4816",
     weeks:8, incogni:true, note:"Direct catalog removal form available" },
@@ -532,19 +472,19 @@ const MAILERS = [
     weeks:8, incogni:true, note:"Covers all WSI brands: Pottery Barn, PB Kids, West Elm" },
   { slug:"restoration-hardware", name:"RH (Restoration Hardware)", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://rh.com/content/page.jsp?id=customer-service-privacy-policy", phone:"1-800-762-1005",
-    weeks:8, incogni:true, note:"Privacy Policy → Contact to opt out of Source Book mailings" },
+    weeks:8, incogni:true, note:"Privacy Policy Contact to opt out of Source Book mailings" },
   { slug:"gap", name:"Gap / Old Navy / Banana Republic", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.gapinc.com/en-us/articles/2016/12/gap-inc-privacy-policy", phone:"1-800-427-7895",
     weeks:8, incogni:true, note:"Covers all Gap Inc. brands in one request" },
   { slug:"athleta", name:"Athleta", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://athleta.gap.com/customerService/info.do?page=privacyStatement", phone:"1-877-328-4538",
-    weeks:8, incogni:true, note:"Part of Gap Inc. — same privacy policy covers all brands" },
+    weeks:8, incogni:true, note:"Part of Gap Inc., same privacy policy covers all brands" },
   { slug:"nordstrom", name:"Nordstrom", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://shop.nordstrom.com/c/nordstrom-privacy-policy", phone:"1-888-282-6060",
-    weeks:6, incogni:true, note:"Account → Email & Postal Preferences → Opt out" },
+    weeks:6, incogni:true, note:"Account Email & Postal Preferences Opt out" },
   { slug:"catalogchoice", name:"Any Catalog (CatalogChoice)", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://catalogchoice.org", phone:"",
-    weeks:8, incogni:false, note:"Free service to opt out of 10,000+ catalogs by name — the most comprehensive catalog removal tool" },
+    weeks:8, incogni:false, note:"Free service to opt out of 10,000+ catalogs by name, the most comprehensive catalog removal tool" },
 
   // FINANCIAL
   { slug:"quicken-loans", name:"Rocket Mortgage (Quicken Loans)", cat:"financial", catLabel:"Financial",
@@ -552,30 +492,30 @@ const MAILERS = [
     weeks:8, incogni:true, note:"Call and request removal from all postal solicitations" },
   { slug:"lending-tree", name:"LendingTree", cat:"financial", catLabel:"Financial",
     optUrl:"https://www.lendingtree.com/about/privacy/", phone:"1-800-813-4620",
-    weeks:8, incogni:true, note:"Privacy → 'Do Not Sell' covers marketing list removal" },
+    weeks:8, incogni:true, note:"Privacy 'Do Not Sell' covers marketing list removal" },
   { slug:"american-family-insurance", name:"American Family Insurance", cat:"financial", catLabel:"Financial",
     optUrl:"https://www.amfam.com/about/legal/privacy-statement", phone:"1-800-692-6326",
     weeks:8, incogni:true, note:"Contact agent or call corporate to remove from postal list" },
   { slug:"schwab", name:"Charles Schwab", cat:"financial", catLabel:"Financial",
     optUrl:"https://www.schwab.com/legal/schwab-privacy-notice", phone:"1-800-435-4000",
-    weeks:6, incogni:true, note:"Login → Service → Privacy → Postal Marketing Opt-Out" },
+    weeks:6, incogni:true, note:"Login Service Privacy Postal Marketing Opt-Out" },
 
   // EDDM / LOCAL
   { slug:"valpak", name:"Valpak", cat:"eddm", catLabel:"EDDM / Local",
     optUrl:"https://www.valpak.com/coupons/show/mailinglistsuppression", phone:"",
-    weeks:8, incogni:false, note:"Direct suppression form — enter your address to stop all Valpak mailings" },
+    weeks:8, incogni:false, note:"Direct suppression form, enter your address to stop all Valpak mailings" },
   { slug:"redplum", name:"RedPlum / Valassis", cat:"eddm", catLabel:"EDDM / Local",
     optUrl:"https://www.valassis.com/contact-us/", phone:"1-800-437-0479",
     weeks:10, incogni:false, note:"Contact Valassis directly to opt out of RedPlum EDDM mailings" },
   { slug:"usps-eddm", name:"USPS Every Door Direct Mail", cat:"eddm", catLabel:"EDDM / Local",
     optUrl:"https://www.usps.com/business/every-door-direct-mail.htm", phone:"1-800-275-8777",
-    weeks:0, incogni:false, note:"EDDM is sent to all addresses in a carrier route — there is no individual opt-out. Contact the mailer directly." },
+    weeks:0, incogni:false, note:"EDDM is sent to all addresses in a carrier route, there is no individual opt-out. Contact the mailer directly." },
   { slug:"pennysaver", name:"PennySaver / Harte-Hanks", cat:"eddm", catLabel:"EDDM / Local",
     optUrl:"https://www.harte-hanks.com/privacy/", phone:"1-866-888-1808",
     weeks:8, incogni:false, note:"Call or write to opt out of Harte-Hanks local mailers" },
   { slug:"dma-choice", name:"DMAchoice (All Commercial Mail)", cat:"eddm", catLabel:"EDDM / Local",
     optUrl:"https://dmachoice.org", phone:"",
-    weeks:12, incogni:false, note:"$4 fee. Single registration suppresses 80% of all US commercial direct mail for 10 years" },
+    weeks:12, incogni:false, note:"$8 fee. Single registration suppresses 80% of all US commercial direct mail for 10 years" },
 
   // CHARITIES & ORGS
   { slug:"heifer-international", name:"Heifer International", cat:"charity", catLabel:"Charities & Orgs",
@@ -606,19 +546,19 @@ const MAILERS = [
   // ADDITIONAL HIGH-VOLUME
   { slug:"american-airlines", name:"American Airlines AAdvantage", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.aa.com/i18n/customer-service/support/privacy-policy.jsp", phone:"1-800-433-7300",
-    weeks:8, incogni:true, note:"Login → Profile → Communication Preferences → Uncheck postal" },
+    weeks:8, incogni:true, note:"Login Profile Communication Preferences Uncheck postal" },
   { slug:"rei", name:"REI", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.rei.com/help/privacy-policy.html", phone:"1-800-426-4840",
-    weeks:6, incogni:true, note:"Login → Account → Email Preferences → Catalog opt-out" },
+    weeks:6, incogni:true, note:"Login Account Email Preferences Catalog opt-out" },
   { slug:"home-depot", name:"The Home Depot", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.homedepot.com/c/SF_Privacy_and_Security_Policy", phone:"1-800-466-3337",
-    weeks:8, incogni:true, note:"Privacy → 'Limit the Use of My Sensitive Personal Information'" },
+    weeks:8, incogni:true, note:"Privacy 'Limit the Use of My Sensitive Personal Information'" },
   { slug:"costco", name:"Costco", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.costco.com/privacy-policy.html", phone:"1-800-774-2678",
-    weeks:8, incogni:true, note:"Login → Account → Communication Preferences" },
+    weeks:8, incogni:true, note:"Login Account Communication Preferences" },
   { slug:"ikea", name:"IKEA", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.ikea.com/us/en/customer-service/privacy-policy/", phone:"1-888-888-4532",
-    weeks:8, incogni:true, note:"Create/login to account → Email & Catalog preferences" },
+    weeks:8, incogni:true, note:"Create/login to account Email & Catalog preferences" },
   { slug:"jenny-craig", name:"Jenny Craig / Weight Loss Programs", cat:"retail", catLabel:"Retail & Catalogs",
     optUrl:"https://www.jennycraig.com/pages/privacy-policy", phone:"1-800-597-5366",
     weeks:8, incogni:true, note:"Call and request removal from postal and telemarketing lists" },
@@ -704,7 +644,7 @@ function renderDirectory() {
         <div class="mailer-info-col">
           ${m.optUrl ? `<div class="mailer-row">
             <span class="mailer-row-label">Opt-Out</span>
-            <a href="${m.optUrl}" target="_blank" rel="nofollow noopener">${m.optUrl.replace('https://','').replace('http://','').split('/')[0]} →</a>
+            <a href="${m.optUrl}" target="_blank" rel="nofollow noopener">${m.optUrl.replace('https://','').replace('http://','').split('/')[0]}</a>
           </div>` : ''}
           ${m.phone ? `<div class="mailer-row">
             <span class="mailer-row-label">Phone</span>
@@ -756,5 +696,45 @@ function scrollToAnchor() {
 renderDirectory();
 scrollToAnchor();
 </script>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-logo">HowToStopJunkMail<span>.org</span></p>
+        <p>Free guides and tools for getting off mailing lists, written and maintained by Damien Schuster.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/opt-out-kit/">Opt-out kit</a></li>
+          <li><a href="/tools/identify-mail/">Junk mail identifier</a></li>
+          <li><a href="/tools/mailer-directory/">Mailer directory</a></li>
+          <li><a href="/tools/letter-generator/">Return letter generator</a></li>
+          <li><a href="/tools/savings-calculator/">Savings calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official opt-outs</h2>
+        <ul>
+          <li><a href="https://www.optoutprescreen.com" target="_blank" rel="nofollow noopener">OptOutPrescreen.com</a></li>
+          <li><a href="https://www.dmachoice.org" target="_blank" rel="nofollow noopener">DMAchoice.org</a></li>
+          <li><a href="https://www.catalogchoice.org" target="_blank" rel="nofollow noopener">CatalogChoice.org</a></li>
+          <li><a href="https://consumer.ftc.gov" target="_blank" rel="nofollow noopener">FTC Consumer Advice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/guides/">All guides</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 HowToStopJunkMail.org. Some links are affiliate links, and we earn a commission if you purchase through them at no cost to you. This is an independent resource and is not affiliated with any government agency, credit bureau or data broker.</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -72,6 +72,10 @@ node build.js --new-guide --data='{"SLUG":"my-guide","TITLE":"My Guide"}'
 - `shared.css` is the previous stylesheet. Pages still inline parts of it, but nothing links to the file.
 - `privacy-policy/`, `disclaimer/` and `contact/` are plain pages that use `site.css` only.
 
+## Mailer directory
+
+`tools/mailer-directory/index.html` contains a static copy of the company list so search engines can read it without running the script. The page script rebuilds the list from the `MAILERS` array on load, so visitors always see current data. After changing `MAILERS`, refresh the static copy by opening the page in a browser and pasting the contents of `#directory` back into the file.
+
 ## Affiliate links
 
 Affiliate redirects are managed in `vercel.json` under `redirects`. Use `/go/incogni`, `/go/deleteme`, `/go/optery` in guide HTML. To update a destination, edit only `vercel.json`.

@@ -223,3 +223,12 @@ input, select, textarea { border-radius: 6px; }
 .aff-banner { border-radius: 0 8px 8px 0; }
 .aff-banner-text p { font-size: 17px; color: var(--ink); line-height: 1.5; }
 @media (max-width: 700px) { .aff-banner { flex-direction: column; align-items: flex-start; gap: 14px; } }
+
+.compare-wrap { overflow-x: auto; margin: 20px 0 24px; }
+table.compare { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+table.compare th, table.compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+table.compare thead th { font-weight: 800; font-size: 18px; color: var(--forest); border-bottom: 2px solid var(--forest); }
+table.compare tbody th { font-weight: 500; color: var(--soft); width: 24%; }
+table.compare td { font-weight: 500; width: 38%; }
+table.compare tr:last-child td, table.compare tr:last-child th { border-bottom: 0; }
+table.compare .btn { padding: 10px 14px; font-size: 15px; }

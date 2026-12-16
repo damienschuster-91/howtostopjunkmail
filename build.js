@@ -8,6 +8,7 @@
  *   C) Regenerates sitemap.xml from guides.json
  *   D) Regenerates llms.txt from guides.json
  *   E) Regenerates the guide card grid in guides/index.html from guides.json
+ *   F) Regenerates the guide columns on the homepage from guides.json
  *
  * New guide scaffold:
  *   node build.js --new-guide
@@ -151,6 +152,42 @@ function updateNavDropdown(filePath) {
 
   if (changed) writeFile(filePath, html);
   return changed;
+}
+
+// ── F) HOMEPAGE GUIDE LIST ───────────────────────────────────────────────────
+// Rebuilds the three guide columns on the homepage between the GUIDES markers.
+
+const HOME_SECTIONS = [
+  ['featured',   'Start here'],
+  ['situations', 'Specific situations'],
+  ['reference',  'Reference'],
+];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function buildHomeGuides() {
+  const file  = path.join(ROOT, 'index.html');
+  const START = '<!-- GUIDES:START';
+  const END   = '<!-- GUIDES:END -->';
+  let html = readFile(file);
+  const s = html.indexOf(START);
+  const e = html.indexOf(END);
+  if (s === -1 || e === -1) return false;
+  const startEnd = html.indexOf('-->', s) + 3;
+
+  const cols = HOME_SECTIONS.map(([key, heading]) => {
+    const items = guides
+      .filter(g => g.section === key)
+      .map(g => `          <li><a href="/guides/${g.slug}/">${escapeHtml(g.title)}</a><span>${escapeHtml(g.desc)}</span></li>`)
+      .join('\n');
+    return `      <div>\n        <h3>${heading}</h3>\n        <ul>\n${items}\n        </ul>\n      </div>`;
+  }).join('\n');
+
+  html = html.slice(0, startEnd) + '\n' + cols + '\n      ' + html.slice(e);
+  writeFile(file, html);
+  return true;
 }
 
 // ── C) SITEMAP ───────────────────────────────────────────────────────────────
@@ -414,6 +451,11 @@ console.log(`   ${llmsOk ? 'OK  ' : 'FAIL'}: llms.txt`);
 console.log('\nE) Guides index:');
 const indexOk = buildGuidesIndex();
 console.log(`   ${indexOk ? 'OK  ' : 'FAIL'}: guides/index.html`);
+
+// F) Homepage guide list
+console.log('\nF) Homepage guides:');
+const homeOk = buildHomeGuides();
+console.log(`   ${homeOk ? 'OK  ' : 'SKIP'}: index.html`);
 
 console.log('\nDone.');
 

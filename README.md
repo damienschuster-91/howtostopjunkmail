@@ -8,12 +8,13 @@ Static site deployed on Vercel at [howtostopjunkmail.org](https://howtostopjunkm
 node build.js
 ```
 
-Runs five steps:
+Runs six steps:
 - **A** — Updates the sidebar nav in every `guides/*/index.html` (reads from `guides.json`)
 - **B** — Updates the Guides nav dropdown in every HTML file; injects hamburger CSS and favicon tags if missing
 - **C** — Regenerates `sitemap.xml` from `guides.json`
 - **D** — Regenerates `llms.txt` from `guides.json`
 - **E** — Regenerates the guide card grid in `guides/index.html` from `guides.json`
+- **F** — Regenerates the three guide columns on the homepage (`index.html`, between the `GUIDES:START` and `GUIDES:END` markers) from `guides.json`
 
 Always run `node build.js` after adding or editing a guide.
 

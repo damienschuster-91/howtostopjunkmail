@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permanent Opt-Out: We Mail Your Signed Form for $3.99</title>
+<meta name="description" content="The permanent opt-out from prescreened credit offers needs a signed paper form in the mail. Upload your form, sign it on screen, and we print and mail it for $3.99.">
+<link rel="canonical" href="https://howtostopjunkmail.org/tools/permanent-opt-out/">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="Permanent Opt-Out: We Mail Your Signed Form for $3.99">
+<meta property="og:description" content="Upload your Permanent Opt-Out Election form, sign it on screen, and we print and mail it for you.">
+<meta property="og:url" content="https://howtostopjunkmail.org/tools/permanent-opt-out/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://howtostopjunkmail.org/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://howtostopjunkmail.org/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+.po-wrap { max-width: 760px; margin: 0 auto; padding: 0 28px 20px; }
+.po-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 36px 0 8px; border-top: 2px solid var(--forest); }
+.po-facts div { padding: 16px 18px 16px 0; border-bottom: 1px solid var(--rule); }
+.po-facts strong { display: block; font-family: var(--sans); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: var(--forest); }
+.po-facts span { font-family: var(--sans); font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--soft); }
+.po-step { padding: 34px 0 6px; border-top: 1px solid var(--rule); margin-top: 30px; }
+.po-step:first-of-type { border-top: 0; margin-top: 10px; }
+.po-step h2 { font-size: 25px; line-height: 1.2; margin: 0 0 10px; display: flex; gap: 12px; align-items: baseline; }
+.po-step h2 .n { color: var(--green); font-size: 34px; letter-spacing: -0.03em; min-width: 22px; }
+.po-step p { margin: 0 0 14px; }
+.po-step ol { margin: 0 0 16px 22px; padding: 0; }
+.po-step ol li { margin-bottom: 6px; }
+.po-step[hidden], [hidden] { display: none !important; }
+.po-help { font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--soft); }
+.po-error { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--stamp); margin: 10px 0 0; }
+.po-ok { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--green); margin: 10px 0 0; }
+
+.po-drop { display: block; border: 2px dashed var(--green); border-radius: 10px; background: var(--wash); padding: 28px 22px; text-align: center; cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 17px; color: var(--forest); }
+.po-drop small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); margin-top: 6px; }
+.po-drop.over { background: #dfeadf; }
+.po-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.po-drop:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.po-pad { position: relative; border: 1px solid var(--rule); border-radius: 10px; background: #fff; touch-action: none; }
+.po-pad canvas { display: block; width: 100%; height: 170px; border-radius: 10px; cursor: crosshair; touch-action: none; }
+.po-pad::after { content: ''; position: absolute; left: 24px; right: 24px; bottom: 44px; border-bottom: 1px solid var(--rule); pointer-events: none; }
+.po-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 12px; }
+.po-link { background: none; border: 0; padding: 0; font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--green); text-decoration: underline; cursor: pointer; }
+
+.po-field { display: block; margin: 0 0 14px; }
+.po-field span { display: block; font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 5px; }
+.po-field input, .po-field select { width: 100%; font-family: var(--sans); font-size: 16px; padding: 11px 12px; border: 1px solid #aab3aa; border-radius: 6px; background: #fff; color: var(--ink); }
+.po-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0 14px; }
+.po-date { max-width: 190px; }
+
+.po-stage { position: relative; border: 1px solid var(--rule); border-radius: 6px; background: #fff; overflow: hidden; box-shadow: 0 6px 18px rgba(26, 58, 42, 0.10); user-select: none; -webkit-user-select: none; }
+.po-stage canvas { display: block; width: 100%; height: auto; }
+.po-mark { position: absolute; border: 2px dashed var(--stamp); border-radius: 4px; cursor: grab; touch-action: none; background: rgba(255, 255, 255, 0.35); }
+.po-mark::before { content: ''; position: absolute; inset: -14px; }
+.po-mark:active { cursor: grabbing; }
+.po-mark:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.po-mark img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.po-mark.date { font-family: Helvetica, Arial, sans-serif; color: #000; white-space: nowrap; display: flex; align-items: flex-end; line-height: 1; }
+.po-mark b { position: absolute; left: -2px; top: -20px; font-family: var(--sans); font-weight: 600; font-size: 11px; line-height: 1; color: #fff; background: var(--stamp); padding: 3px 6px; border-radius: 3px; white-space: nowrap; }
+.po-review canvas { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(26, 58, 42, 0.10); }
+.po-check { display: flex; gap: 10px; align-items: flex-start; font-family: var(--sans); font-weight: 500; font-size: 15px; line-height: 1.45; margin: 0 0 12px; }
+.po-check input { width: 19px; height: 19px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--forest); }
+.po-pay { margin-top: 8px; padding: 22px 24px; border: 2px solid var(--forest); border-radius: 10px; }
+.po-pay .btn { font-size: 18px; padding: 15px 24px; }
+.po-pay .btn[disabled], .btn[disabled] { background: var(--soft); border-color: var(--soft); cursor: not-allowed; }
+.po-done { margin: 40px 0; padding: 30px 30px 26px; background: var(--wash); border-left: 4px solid var(--green); border-radius: 0 10px 10px 0; }
+.po-done h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 12px; }
+.po-done dl { font-family: var(--sans); font-size: 15px; margin: 16px 0; }
+.po-done dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.po-done dt { color: var(--soft); font-weight: 500; }
+.po-done dd { margin: 0; font-weight: 600; word-break: break-word; }
+.po-banner { max-width: 704px; margin: 24px auto 0; }
+.po-faq h3 { font-size: 18px; margin: 22px 0 6px; }
+.po-faq p { margin: 0 0 10px; }
+@media (max-width: 640px) {
+  .po-wrap { padding: 0 20px 20px; }
+  .po-facts { grid-template-columns: 1fr; }
+  .po-grid { grid-template-columns: 1fr 1fr; }
+  .po-grid .po-field:first-child { grid-column: 1 / -1; }
+  .po-done dl div { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body class="pg-tool">
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/">HowToStopJunkMail<span>.org</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#paid">Paid services</a>
+      <a href="/about/">About</a>
+      <a class="btn" href="/tools/opt-out-kit/">Start the opt-out kit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="kit-hero">
+  <div class="breadcrumb"><a class="bc-link" href="/">Home</a> / Permanent opt-out by mail</div>
+  <h1>Opt out permanently. We mail the form.</h1>
+  <p>Opting out of prescreened credit card and insurance offers online lasts five years. Making it permanent takes a signed paper form sent by mail. If you would rather not print, sign, find a stamp and mail it, upload the form here and we do it for $3.99.</p>
+</div>
+
+<div class="notice po-banner" id="status-note" role="status" hidden></div>
+
+<main class="po-wrap">
+
+  <div class="po-facts" id="facts">
+    <div><strong>5 years</strong><span>How long the free online opt-out lasts</span></div>
+    <div><strong>Permanent</strong><span>What the signed, mailed form gets you</span></div>
+    <div><strong>$3.99</strong><span>Printing, envelope and First-Class postage</span></div>
+  </div>
+
+  <div id="resume-note" class="notice" style="margin:24px 0 0;" hidden></div>
+
+  <div id="flow">
+
+    <section class="po-step" id="step-get">
+      <h2><span class="n">1</span> Get your form from OptOutPrescreen</h2>
+      <p>The form has to come from the official site, because it carries a confirmation number tied to your request.</p>
+      <ol>
+        <li>Go to <a href="https://www.optoutprescreen.com" target="_blank" rel="noopener">OptOutPrescreen.com</a> and choose <strong>Permanent Opt-Out by Mail</strong>.</li>
+        <li>Fill in your details and submit.</li>
+        <li>On the confirmation page, save the Permanent Opt-Out Election form as a PDF. In most browsers that is Print, then "Save as PDF." A clear screenshot or photo works too.</li>
+      </ol>
+      <p class="po-help">That request also starts the five-year opt-out right away, so you are covered while the form is in the mail.</p>
+    </section>
+
+    <section class="po-step" id="step-upload">
+      <h2><span class="n">2</span> Upload the form</h2>
+      <label class="po-drop" id="drop">
+        <input type="file" id="file" accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg">
+        Choose your form, or drop it here
+        <small>PDF, PNG or JPG. It stays in your browser until you pay.</small>
+      </label>
+      <p class="po-ok" id="file-ok" hidden></p>
+      <p class="po-error" id="file-err" role="alert" hidden></p>
+    </section>
+
+    <section class="po-step" id="step-sign" hidden>
+      <h2><span class="n">3</span> Sign and date it</h2>
+      <p>Draw your signature with your finger, a stylus or the mouse.</p>
+      <div class="po-pad"><canvas id="pad" aria-label="Signature pad. Draw your signature here."></canvas></div>
+      <div class="po-row">
+        <button type="button" class="po-link" id="pad-clear">Clear and sign again</button>
+      </div>
+      <label class="po-field po-date" style="margin-top:18px;">
+        <span>Date</span>
+        <input type="text" id="date" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="MM/DD/YYYY">
+      </label>
+      <p class="po-error" id="sign-err" role="alert" hidden></p>
+    </section>
+
+    <section class="po-step" id="step-place" hidden>
+      <h2><span class="n">4</span> Put them on the lines</h2>
+      <p>Drag your signature and the date so they sit on the signature and date lines of your form.</p>
+      <div class="po-row" style="margin:0 0 12px;">
+        <label class="po-help" id="page-pick" hidden>Page <select id="page-select" style="font-family:var(--sans);font-size:15px;padding:5px 8px;"></select></label>
+        <label class="po-help">Signature size <input type="range" id="sig-size" min="70" max="280" value="150" style="vertical-align:middle;width:160px;"></label>
+      </div>
+      <div class="po-stage" id="stage">
+        <canvas id="page-canvas"></canvas>
+        <div class="po-mark sig" id="mark-sig" tabindex="0" role="button" aria-label="Signature. Drag to move, or use the arrow keys."><b>Signature</b><img alt="" id="mark-sig-img"></div>
+        <div class="po-mark date" id="mark-date" tabindex="0" role="button" aria-label="Date. Drag to move, or use the arrow keys."><b>Date</b><span id="mark-date-text"></span></div>
+      </div>
+      <p class="po-help" id="place-hint" style="margin-top:10px;"></p>
+    </section>
+
+    <section class="po-step" id="step-from" hidden>
+      <h2><span class="n">5</span> Your return address</h2>
+      <p>This goes on the envelope as the sender.</p>
+      <label class="po-field"><span>Full name</span><input type="text" id="from-name" autocomplete="name" maxlength="40"></label>
+      <label class="po-field"><span>Street address</span><input type="text" id="from-line1" autocomplete="address-line1" maxlength="64"></label>
+      <label class="po-field"><span>Apartment or unit (optional)</span><input type="text" id="from-line2" autocomplete="address-line2" maxlength="64"></label>
+      <div class="po-grid">
+        <label class="po-field"><span>City</span><input type="text" id="from-city" autocomplete="address-level2" maxlength="60"></label>
+        <label class="po-field"><span>State</span><select id="from-state" autocomplete="address-level1"><option value="">Choose</option></select></label>
+        <label class="po-field"><span>ZIP</span><input type="text" id="from-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10"></label>
+      </div>
+      <button type="button" class="btn" id="review-btn">Review my signed form</button>
+      <p class="po-error" id="from-err" role="alert" hidden></p>
+    </section>
+
+    <section class="po-step" id="step-review" hidden>
+      <h2><span class="n">6</span> Check it, then pay</h2>
+      <p>This is exactly what we will print and mail. If anything is off, change it in the steps above and review again.</p>
+      <div class="po-review" id="review"></div>
+      <p class="po-help" style="margin-bottom:18px;"><a id="download" download="permanent-opt-out-form-signed.pdf" href="#">Download a copy for your records</a></p>
+
+      <div class="po-pay">
+        <p style="font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.5;margin:0 0 14px;">Mailing to: <strong>Opt-Out Department, P.O. Box 530200, Atlanta, GA 30353</strong></p>
+        <label class="po-check" id="addr-check-row" hidden><input type="checkbox" id="addr-check"><span>I checked that this is the mailing address printed on my form.</span></label>
+        <label class="po-check"><input type="checkbox" id="auth-check"><span>This is my own form and my own signature, and I authorize HowToStopJunkMail.org to print and mail it for me.</span></label>
+        <button type="button" class="btn" id="pay-btn" disabled>Pay $3.99 and mail it</button>
+        <p class="po-help" style="margin:12px 0 0;" id="pay-help">You pay on Stripe's secure page. Your card is only charged once the letter is accepted for printing. If it can't be sent, you pay nothing.</p>
+        <p class="po-error" id="pay-err" role="alert" hidden></p>
+      </div>
+    </section>
+
+  </div>
+
+  <section id="working" class="po-done" hidden>
+    <h2>Sending your form to the printer</h2>
+    <p id="working-text">This takes a few seconds. Please keep this page open.</p>
+    <p class="po-error" id="working-err" role="alert" hidden></p>
+    <div class="po-row"><button type="button" class="btn" id="retry-btn" hidden>Try again</button><a class="btn quiet" id="restart-btn" href="/tools/permanent-opt-out/" hidden>Start again</a></div>
+  </section>
+
+  <section id="done" class="po-done" hidden>
+    <h2 id="done-title">Your form is on its way</h2>
+    <p id="done-lede">We sent your signed form to be printed and mailed by USPS First-Class Mail.</p>
+    <dl>
+      <div><dt>Mailed to</dt><dd>Opt-Out Department, P.O. Box 530200, Atlanta, GA 30353</dd></div>
+      <div><dt>Expected delivery</dt><dd id="done-eta"></dd></div>
+      <div><dt>Reference</dt><dd id="done-ref"></dd></div>
+      <div><dt>Charged</dt><dd id="done-charge">$3.99. Stripe emails your receipt.</dd></div>
+    </dl>
+    <p>Keep the confirmation number from OptOutPrescreen. The five-year opt-out starts within five business days of your online request, and it becomes permanent once your form is received and processed. Expect prescreened offers to taper off over the next few weeks.</p>
+    <p class="po-help">Questions about this letter? Email <a href="mailto:contact@howtostopjunkmail.org">contact@howtostopjunkmail.org</a> and include the reference above.</p>
+  </section>
+
+  <section class="po-step po-faq" id="faq">
+    <h2>Common questions</h2>
+    <h3>Can I just mail it myself?</h3>
+    <p>Yes. Print the form, sign and date it, and mail it to the address printed on it. That costs a stamp. This service is for people who would rather not deal with a printer and an envelope.</p>
+    <h3>What happens to my form?</h3>
+    <p>It stays in your browser while you sign it. When you pay, the signed form goes through our server to Lob, the company that prints and mails it. We do not keep a copy. See the <a href="/privacy-policy/">privacy policy</a>.</p>
+    <h3>When am I charged?</h3>
+    <p>Stripe places a hold on your card when you check out. The $3.99 is only collected after the letter is accepted for printing. If something goes wrong before that, the hold is released and you pay nothing.</p>
+    <h3>Is this the official opt-out site?</h3>
+    <p>No. OptOutPrescreen.com is run by the credit bureaus and is free. We are an independent site that handles the printing and mailing step for you.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-logo">HowToStopJunkMail<span>.org</span></p>
+        <p>Free guides and tools for getting off mailing lists, written and maintained by Damien Schuster.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/opt-out-kit/">Opt-out kit</a></li>
+          <li><a href="/tools/identify-mail/">Junk mail identifier</a></li>
+          <li><a href="/tools/mailer-directory/">Mailer directory</a></li>
+          <li><a href="/tools/letter-generator/">Return letter generator</a></li>
+          <li><a href="/tools/savings-calculator/">Savings calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official opt-outs</h2>
+        <ul>
+          <li><a href="https://www.optoutprescreen.com" target="_blank" rel="nofollow noopener">OptOutPrescreen.com</a></li>
+          <li><a href="https://www.dmachoice.org" target="_blank" rel="nofollow noopener">DMAchoice.org</a></li>
+          <li><a href="https://www.catalogchoice.org" target="_blank" rel="nofollow noopener">CatalogChoice.org</a></li>
+          <li><a href="https://consumer.ftc.gov" target="_blank" rel="nofollow noopener">FTC Consumer Advice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/guides/">All guides</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 HowToStopJunkMail.org. Some links are affiliate links, and we earn a commission if you purchase through them at no cost to you. This is an independent resource and is not affiliated with any government agency, credit bureau or data broker.</p>
+  </div>
+</footer>
+
+<script src="/vendor/pdf-lib.min.js"></script>
+<script type="module" src="/tools/permanent-opt-out/app.js"></script>
+</body>
+</html>

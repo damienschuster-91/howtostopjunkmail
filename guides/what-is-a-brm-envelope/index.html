@@ -15,25 +15,26 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --forest:      #1a3a2a;
   --forest-mid:  #2d5a42;
-  --forest-lite: #3d7a58;
+  --forest-lite: #1f6b45;
   --sage:        #7aab8e;
   --sage-light:  #b8d4c4;
-  --cream:       #f5f0e8;
-  --cream-dark:  #e8e0d0;
-  --parchment:   #ede6d8;
+  --cream:       #ffffff;
+  --cream-dark:  #eef2ec;
+  --parchment:   #eef2ec;
   --ink:         #1a1a18;
-  --charcoal:    #2e2e2c;
-  --mid:         #5a5a55;
-  --muted:       #8a8a82;
-  --rule:        #d4ccbc;
+  --charcoal:    #20241f;
+  --mid:         #555c55;
+  --muted:       #555c55;
+  --rule:        #d5dbd3;
   --gold:        #c8a84b;
   --gold-light:  #e8cc7a;
-  --white:       #fdfaf5;
+  --white:       #ffffff;
   --paid-bg:     #1a3a2a;
   --paid-accent: #c8a84b;
 }
@@ -46,46 +47,46 @@ strong { font-weight: 600; }
 sup.cite { font-size: 11px; color: var(--muted); vertical-align: super; }
 
 /* NAV */
-nav { background: var(--forest); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 100; }
+nav { background: var(--wash); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 100; }
 .nav-logo {
-  font-family: 'Playfair Display', serif;
+  font-family:'Libre Franklin',sans-serif;
   font-size: 17px;
-  font-weight: 700;
-  color: var(--cream);
-  letter-spacing: 0.02em;
+  font-weight:800;
+  color:var(--forest);
+  
   cursor: pointer;
   text-decoration: none;
   line-height: 1.2;
   flex-shrink: 0;
 }
-.nav-logo span { color: var(--gold); }
-.nav-logo small { display: block; font-size: 9px; letter-spacing: 0.08em; color: var(--sage); text-transform: uppercase; }
+.nav-logo span { color:var(--green); }
+.nav-logo small { display: block; font-size:13px;  color: var(--sage);  }
 .nav-links { list-style: none; display: flex; align-items: center; gap: 32px; }
 .nav-links > li { position: relative; }
-.nav-links > li > a { color: var(--sage-light); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
-.nav-links > li > a:hover { color: var(--white); }
-.nav-dropdown { display: none; position: absolute; top: 100%; margin-top: 2px; left: -16px; background: var(--forest-mid); min-width: 220px; padding: 8px 0; z-index: 200; }
+.nav-links > li > a { color:var(--forest); font-family:'Libre Franklin',sans-serif; font-size:14px;   cursor: pointer; text-decoration: none;font-weight:500;}
+.nav-links > li > a:hover { color:var(--forest); }
+.nav-dropdown { display: none; position: absolute; top: 100%; margin-top: 2px; left: -16px; background: var(--wash); min-width: 220px; padding: 8px 0; z-index: 200; }
 .nav-links > li:hover .nav-dropdown { display: block; }
-.nav-dropdown a { display: block; padding: 8px 18px; font-size: 13px; color: var(--sage-light); text-decoration: none; }
-.nav-dropdown a:hover { background: rgba(255,255,255,0.05); color: var(--white); }
-.nav-dropdown-label { padding: 8px 18px 4px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+.nav-dropdown a { display: block; padding: 8px 18px; font-size: 13px; color:var(--forest); text-decoration: none; }
+.nav-dropdown a:hover { background: rgba(255,255,255,0.05); color:var(--forest); }
+.nav-dropdown-label { padding: 8px 18px 4px; font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--sage);font-weight:500;}
 .nav-dropdown-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 6px 0; }
-.nav-cta { background: var(--gold); color: var(--forest) !important; padding: 8px 18px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; text-decoration: none; }
-.nav-cta:hover { background: var(--gold-light); }
+.nav-cta { background: var(--forest); color:#fff; padding: 8px 18px; font-family:'Libre Franklin',sans-serif; font-size:14px;   font-weight: 500; text-decoration: none; }
+.nav-cta:hover { background: var(--green); }
 
 /* PAGE */
 .page { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
 .content-hero { padding: 64px 0 48px; border-bottom: 1px solid var(--rule); margin-bottom: 48px; }
-.breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.breadcrumb { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--muted); margin-bottom: 20px;font-weight:500;}
 .bc-link { color: var(--muted); text-decoration: none; }
 .bc-link:hover { color: var(--forest-lite); }
-.content-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 900; line-height: 1.05; color: var(--forest); margin-bottom: 20px; }
-.content-hero h1 em { font-style: italic; color: var(--gold); }
+.content-hero h1 { font-family:'Libre Franklin',sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight:800; line-height: 1.05; color: var(--forest); margin-bottom: 20px; }
+.content-hero h1 em { font-style: italic; color:var(--green); }
 .lead { font-size: 19px; color: var(--mid); line-height: 1.7; max-width: 680px; font-weight: 300; }
 .content-layout { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: start; }
-.content-main h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--forest); margin: 48px 0 16px; padding-top: 48px; border-top: 1px solid var(--rule); }
+.content-main h2 { font-family:'Libre Franklin',sans-serif; font-size: 26px; font-weight:800; color: var(--forest); margin: 48px 0 16px; padding-top: 48px; border-top: 1px solid var(--rule); }
 .content-main h2:first-child { border-top: none; padding-top: 0; margin-top: 0; }
-.content-main h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--forest); margin: 28px 0 10px; }
+.content-main h3 { font-family:'Libre Franklin',sans-serif; font-size: 20px; font-weight:800; color: var(--forest); margin: 28px 0 10px; }
 .content-main a { color: var(--forest-lite); text-decoration: underline; }
 .content-main p { margin-bottom: 20px; color: var(--charcoal); }
 .content-main ul, .content-main ol { margin: 16px 0 24px 24px; color: var(--charcoal); }
@@ -93,26 +94,26 @@ nav { background: var(--forest); padding: 0 40px; display: flex; align-items: ce
 
 /* BOXES */
 .tool-box { background: var(--white); border: 1px solid var(--rule); border-left: 3px solid var(--forest-lite); padding: 24px 28px; margin: 24px 0; }
-.tool-box-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest-lite); margin-bottom: 10px; }
-.tool-box h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--forest); margin-bottom: 8px; }
+.tool-box-tag { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--forest-lite); margin-bottom: 10px;font-weight:500;}
+.tool-box h3 { font-family:'Libre Franklin',sans-serif; font-size: 18px; color: var(--forest); margin-bottom: 8px;font-weight:800;}
 .tool-box p { font-size: 15px; margin-bottom: 14px; }
 .tool-box-links { display: flex; gap: 16px; flex-wrap: wrap; }
-.tool-box-link { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--forest-lite); border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-.paid-box { background: var(--forest); padding: 24px 28px; margin: 24px 0; display: flex; align-items: center; gap: 24px; }
+.tool-box-link { font-family:'Libre Franklin',sans-serif; font-size:13px;  color: var(--forest-lite); border-bottom: 1px solid var(--rule); padding-bottom: 2px;font-weight:500;}
+.paid-box { background: var(--wash); padding: 24px 28px; margin: 24px 0; display: flex; align-items: center; gap: 24px; }
 .paid-box-text { flex: 1; }
-.paid-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-.paid-box-text p { font-size: 14px; color: var(--sage-light); margin-bottom: 6px; }
-.paid-box-aff { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--sage); }
-.paid-box-cta { background: var(--gold); color: var(--forest); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 18px; white-space: nowrap; font-weight: 500; }
+.paid-tag { font-family:'Libre Franklin',sans-serif; font-size:13px;   color:var(--green); margin-bottom: 8px;font-weight:500;}
+.paid-box-text p { font-size: 14px; color:var(--forest); margin-bottom: 6px; }
+.paid-box-aff { font-family:'Libre Franklin',sans-serif; font-size:13px; color: var(--sage);font-weight:500;}
+.paid-box-cta { background: var(--wash); color:var(--forest); font-family:'Libre Franklin',sans-serif; font-size:13px;   padding: 10px 18px; white-space: nowrap; font-weight: 500; }
 .warn-box { background: #fdf6e8; border-left: 3px solid var(--gold); padding: 18px 22px; margin: 28px 0; font-size: 15px; color: var(--charcoal); }
 .note-box { background: var(--parchment); border-left: 3px solid var(--sage); padding: 18px 22px; margin: 28px 0; font-size: 15px; }
-.note-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
-.script-box { background: var(--forest); color: var(--sage-light); font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.7; padding: 24px 28px; margin: 24px 0; border-left: 3px solid var(--gold); }
-.script-box .script-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.note-label { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--sage); margin-bottom: 6px;font-weight:500;}
+.script-box { background: var(--wash); color:var(--forest); font-family:'Libre Franklin',sans-serif; font-size:15px; line-height: 1.7; padding: 24px 28px; margin: 24px 0; border-left: 3px solid var(--gold);font-weight:500;}
+.script-box .script-label { font-size:13px;   color:var(--green); margin-bottom: 12px; }
 
 /* SIDEBAR */
 .content-sidebar { position: sticky; top: 80px; }
-.sidebar-section-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.sidebar-section-label { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--muted); margin-bottom: 12px;font-weight:500;}
 .sidebar-nav { list-style: none; border-left: 2px solid var(--rule); padding-left: 16px; margin-bottom: 28px; }
 .sidebar-nav li { margin-bottom: 10px; }
 .sidebar-nav a { font-size: 14px; color: var(--mid); text-decoration: none; }
@@ -121,21 +122,21 @@ nav { background: var(--forest); padding: 0 40px; display: flex; align-items: ce
 /* FOOTER */
 footer { border-top: 1px solid var(--rule); margin-top: 80px; padding: 60px 0 40px; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 40px; }
-.footer-logo { font-family: 'DM Mono', monospace; font-size: 14px; color: var(--forest); margin-bottom: 10px; display: block; }
-.footer-logo span { color: var(--gold); }
+.footer-logo { font-family:'Libre Franklin',sans-serif; font-size:14px; color: var(--forest); margin-bottom: 10px; display: block;font-weight:500;}
+.footer-logo span { color:var(--green); }
 .footer-tagline { font-size: 13px; color: var(--mid); line-height: 1.6; }
-.footer-col h4 { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.footer-col h4 { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--muted); margin-bottom: 14px;font-weight:500;}
 .footer-col ul { list-style: none; }
 .footer-col li { margin-bottom: 8px; }
 .footer-col a { font-size: 14px; color: var(--mid); }
 .footer-col a:hover { color: var(--forest); }
 .citations { border-top: 1px solid var(--rule); padding-top: 28px; margin-bottom: 28px; }
-.citations h4 { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.citations h4 { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: var(--muted); margin-bottom: 12px;font-weight:500;}
 .cite-list { margin-left: 20px; }
 .cite-list li { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .cite-list a { color: var(--muted); text-decoration: underline; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid var(--rule); }
-.footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+.footer-copy { font-family:'Libre Franklin',sans-serif; font-size:14px; color: var(--muted);font-weight:500;}
 .footer-disclaimer { font-size: 12px; color: var(--muted); }
 
 /* MOBILE HAMBURGER */
@@ -143,117 +144,84 @@ footer { border-top: 1px solid var(--rule); margin-top: 80px; padding: 60px 0 40
   display: none;
   background: none;
   border: none;
-  color: var(--cream);
+  color:var(--forest);
   font-size: 22px;
   cursor: pointer;
   padding: 0 4px;
 }
 @media (max-width: 768px) {
   .nav-hamburger { display: block; }
-  .nav-links.open { display: flex !important; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--forest); padding: 8px 0; z-index: 300; gap: 0; }
+  .nav-links.open { display: flex !important; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--wash); padding: 8px 0; z-index: 300; gap: 0; }
   .nav-links.open > li > a { padding: 12px 20px; }
   .nav-links.open .nav-dropdown { display: block; position: static; background: transparent; border: none; padding: 0 0 8px 20px; box-shadow: none; min-width: 0; }
   .nav-links.open .nav-dropdown a { padding: 6px 20px; }
   .nav-links.open .nav-cta { margin: 8px 20px 4px; display: inline-block; }
 }
 
-.last-updated { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8a82; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #d4ccbc; }
-.last-updated span { color: #3d7a58; }
-.author-bio-box { background: #ede6d8; border: 1px solid #d4ccbc; border-left: 4px solid #1a3a2a; padding: 28px 32px; margin: 48px 0 32px; display: flex; gap: 20px; align-items: flex-start; }
-.author-bio-avatar { width: 72px; height: 72px; border-radius: 50%; background: #1a3a2a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #c8a84b; flex-shrink: 0; }
-.author-bio-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #1a3a2a; margin-bottom: 2px; }
-.author-bio-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8a82; margin-bottom: 4px; }
-.author-bio-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #5a5a55; margin-bottom: 10px; }
-.author-bio-desc { font-size: 14px; color: #2e2e2c; line-height: 1.7; }
-.author-bio-desc a { color: #3d7a58; text-decoration: none; }
+.last-updated { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: #555c55; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #d5dbd3;font-weight:500;}
+.last-updated span { color: #1f6b45; }
+.author-bio-box { background: #eef2ec; border: 1px solid #d5dbd3; border-left: 4px solid #1a3a2a; padding: 28px 32px; margin: 48px 0 32px; display: flex; gap: 20px; align-items: flex-start; }
+.author-bio-avatar { width: 72px; height: 72px; border-radius: 50%; background: #1a3a2a; display: flex; align-items: center; justify-content: center; font-family:'Libre Franklin',sans-serif; font-size: 22px; font-weight:800; color: #c8a84b; flex-shrink: 0; }
+.author-bio-name { font-family:'Libre Franklin',sans-serif; font-size: 18px; font-weight:800; color: #1a3a2a; margin-bottom: 2px; }
+.author-bio-label { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: #555c55; margin-bottom: 4px;font-weight:500;}
+.author-bio-title { font-family:'Libre Franklin',sans-serif; font-size:13px;  color: #555c55; margin-bottom: 10px;font-weight:500;}
+.author-bio-desc { font-size: 14px; color: #20241f; line-height: 1.7; }
+.author-bio-desc a { color: #1f6b45; text-decoration: none; }
 
-.author-bio { background: #ede6d8; border: 1px solid #d4ccbc; border-left: 4px solid #1a3a2a; padding: 28px 32px; margin: 48px 0 32px; }
+.author-bio { background: #eef2ec; border: 1px solid #d5dbd3; border-left: 4px solid #1a3a2a; padding: 28px 32px; margin: 48px 0 32px; }
 .author-bio-inner { display: flex; gap: 20px; align-items: flex-start; }
-.author-avatar-placeholder { width: 72px; height: 72px; border-radius: 50%; background: #1a3a2a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #c8a84b; flex-shrink: 0; }
-.author-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8a82; margin-bottom: 4px; }
-.author-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #1a3a2a; margin-bottom: 2px; }
-.author-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #5a5a55; margin-bottom: 10px; }
-.author-desc { font-size: 14px; color: #2e2e2c; line-height: 1.7; }
-.author-desc a { color: #3d7a58; text-decoration: none; }
+.author-avatar-placeholder { width: 72px; height: 72px; border-radius: 50%; background: #1a3a2a; display: flex; align-items: center; justify-content: center; font-family:'Libre Franklin',sans-serif; font-size: 22px; font-weight:800; color: #c8a84b; flex-shrink: 0; }
+.author-label { font-family:'Libre Franklin',sans-serif; font-size:13px;   color: #555c55; margin-bottom: 4px;font-weight:500;}
+.author-name { font-family:'Libre Franklin',sans-serif; font-size: 18px; font-weight:800; color: #1a3a2a; margin-bottom: 2px; }
+.author-title { font-family:'Libre Franklin',sans-serif; font-size:13px;  color: #555c55; margin-bottom: 10px;font-weight:500;}
+.author-desc { font-size: 14px; color: #20241f; line-height: 1.7; }
+.author-desc a { color: #1f6b45; text-decoration: none; }
 @media(max-width:600px) { .author-bio-inner { flex-direction: column; } }
 
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
-<body>
-<nav>
-  <a class="nav-logo" href="/">
-    HowToStopJunkMail<span>.org</span>
-    <small>Free guides · Opt-out tools · Data removal</small>
-  </a>
-  <ul class="nav-links">
-    <li>
-      <a>Tools ▾</a>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-label">Free Tools</div>
-        <a href="/tools/opt-out-kit/">📋 Opt-Out Kit Generator</a>
-        <a href="/tools/identify-mail/">🔍 Identify Your Mail</a>
-        <a href="/tools/letter-generator/">✍️ Letter Generator</a>
-        <a href="/tools/savings-calculator/">🌳 Savings Calculator</a>
-        <a href="/tools/mailer-directory/">📂 Mailer Directory</a>
-        <hr class="nav-dropdown-divider">
-        <div class="nav-dropdown-label">Paid — $3.99</div>
-        <a href="/tools/send-letter/" style="color:var(--gold);">✉️ We'll Mail It For You</a>
-      </div>
-    </li>
-    <li>
-      <a>Guides ▾</a>
-      <div class="nav-dropdown">
-        <div class="nav-dropdown-label">Opt-Out Guides</div>
-        <a href="/guides/how-to-stop-junk-mail/">How to Stop Junk Mail</a>
-        <a href="/guides/return-junk-mail-to-sender/">Return Junk Mail to Sender</a>
-        <a href="/guides/junk-mail-revenge/">Junk Mail Revenge</a>
-        <a href="/guides/stop-credit-card-mail/">Stop Credit Card Mail</a>
-        <a href="/guides/opt-out-services-compared/">Opt-Out Services Compared</a>
-        <a href="/guides/stop-junk-mail-deceased-person/">Stop Mail for a Deceased Person</a>
-        <a href="/guides/how-to-stop-unwanted-mail-from-previous-owner/">Stop Mail from Previous Owner</a>
-        <a href="/guides/stop-military-junk-mail/">Stop Military Junk Mail</a>
-        <a href="/guides/stop-political-junk-mail/">Stop Political Junk Mail</a>
-        <a href="/guides/junk-mail-vs-spam/">Junk Mail vs. Spam</a>
-        <a href="/guides/can-you-recycle-junk-mail/">Can You Recycle Junk Mail?</a>
-        <a href="/guides/what-is-a-brm-envelope/">What Is a BRM Envelope?</a>
-        <a href="/guides/junk-mail-statistics/">Junk Mail Statistics (2026 Guide)</a>
-        <hr class="nav-dropdown-divider">
-        <a href="/guides/" style="color:var(--sage);font-size:9px;">View All Guides →</a>
-      </div>
-    </li>
-    <li><a href="/tools/send-letter/" style="color:var(--gold);">✉️ Send a Letter</a></li>
-    <li><a href="/tools/opt-out-kit/" class="nav-cta">Get Started →</a></li>
-  </ul>
-<button class="nav-hamburger" onclick="this.closest('nav').querySelector('.nav-links').classList.toggle('open')" aria-label="Open menu">&#9776;</button>
-</nav>
+<body class="pg-guide">
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/">HowToStopJunkMail<span>.org</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#paid">Paid services</a>
+      <a href="/about/">About</a>
+      <a class="btn" href="/tools/opt-out-kit/">Start the opt-out kit</a>
+    </nav>
+  </div>
+</header>
 
 <div class="page">
 <div class="content-hero" data-bg="BRM">
   <div class="breadcrumb"><a class="bc-link" href="/">Home</a> / <a class="bc-link" href="/guides/">Guides</a> / What Is a BRM Envelope?</div>
   <h1>What Is a<em> BRM Envelope?</em></h1>
-  <p class="lead">A Business Reply Mail envelope is a prepaid return envelope tucked inside junk mail. The company pays nothing until you actually mail it back — which means it's your most direct lever against the people sending you unwanted mail.</p>
+  <p class="lead">A Business Reply Mail envelope is a prepaid return envelope tucked inside junk mail. The company pays nothing until you actually mail it back, which means it's your most direct lever against the people sending you unwanted mail.</p>
 </div>
 
 <div class="content-layout">
   <div class="content-main">
       <div class="last-updated"><span>Last reviewed:</span> March 2026</div>
 
-    <p>BRM stands for <strong>Business Reply Mail</strong> — a USPS service that lets companies pre-pay for return postage on envelopes they include in their mailings.<sup class="cite">[1]</sup> You've seen these hundreds of times: the envelope printed with "No Postage Necessary if Mailed in the United States" and a distinctive permit imprint in the upper right corner instead of a stamp.</p>
+    <p>BRM stands for <strong>Business Reply Mail</strong>, a USPS service that lets companies pre-pay for return postage on envelopes they include in their mailings.<sup class="cite">[1]</sup> You've seen these hundreds of times: the envelope printed with "No Postage Necessary if Mailed in the United States" and a distinctive permit imprint in the upper right corner instead of a stamp.</p>
 
-    <p>The key mechanic: the company pays nothing when they print it. They only pay when you drop it in a mailbox and USPS delivers it back to them. Every envelope you return costs them real money — typically $0.70 to $1.20 per piece, including First-Class postage plus a per-piece handling fee.<sup class="cite">[1]</sup></p>
+    <p>The key mechanic: the company pays nothing when they print it. They only pay when you drop it in a mailbox and USPS delivers it back to them. Every envelope you return costs them real money, typically $0.70 to $1.20 per piece, including First-Class postage plus a per-piece handling fee.<sup class="cite">[1]</sup></p>
 
     <h2>How to Identify a BRM Envelope</h2>
     <p>Look for these markings on the envelope's front face:</p>
     <ul>
       <li>"NO POSTAGE NECESSARY IF MAILED IN THE UNITED STATES" printed in the upper right area</li>
       <li>A permit imprint box (usually reads "BUSINESS REPLY MAIL" or "FIRST-CLASS MAIL PERMIT NO. XXXX")</li>
-      <li>Horizontal FIM (Facing Identification Mark) bars — a small row of vertical bars near the top edge</li>
+      <li>Horizontal FIM (Facing Identification Mark) bars, a small row of vertical bars near the top edge</li>
       <li>The company's return address pre-printed on the envelope</li>
       <li>A POSTNET or Intelligent Mail barcode along the bottom</li>
     </ul>
     <div class="note-box">
       <div class="note-label">Note</div>
-      <p>Not all prepaid return envelopes are BRM. Some are "Courtesy Reply Mail" (CRM) — these have a stamp area and require you to add postage. Only BRM envelopes with the "No Postage Necessary" imprint are truly prepaid at the sender's expense.</p>
+      <p>Not all prepaid return envelopes are BRM. Some are "Courtesy Reply Mail" (CRM), these have a stamp area and require you to add postage. Only BRM envelopes with the "No Postage Necessary" imprint are truly prepaid at the sender's expense.</p>
     </div>
 
     <h2>How the USPS BRM Permit System Works</h2>
@@ -264,47 +232,45 @@ footer { border-top: 1px solid var(--rule); margin-top: 80px; padding: 60px 0 40
       <li>Accounting method: companies can prepay a deposit or be billed monthly</li>
       <li>Volume discounts exist for high-volume permit holders</li>
     </ul>
-    <p>This structure means a mailer sending 100,000 pieces assumes they'll only get a small fraction returned. Every additional return you send raises their cost-per-acquisition — making their campaigns measurably less profitable.</p>
+    <p>This structure means a mailer sending 100,000 pieces assumes they'll only get a small fraction returned. Every additional return you send raises their cost-per-acquisition, making their campaigns measurably less profitable.</p>
 
     <h2>What You Can Legally Do With a BRM Envelope</h2>
-    <p>USPS regulations require that BRM envelopes be used for their "intended purpose" — that is, as return mail for the piece they came with.<sup class="cite">[2]</sup> Within that framework, you have real options:</p>
+    <p>USPS regulations require that BRM envelopes be used for their "intended purpose", that is, as return mail for the piece they came with.<sup class="cite">[2]</sup> Within that framework, you have real options:</p>
     <ul>
-      <li>Mail it back completely empty — it still costs them the full per-piece fee</li>
-      <li>Stuff it with the junk mail they sent you — stays within normal weight limits</li>
+      <li>Mail it back completely empty, it still costs them the full per-piece fee</li>
+      <li>Stuff it with the junk mail they sent you, stays within normal weight limits</li>
       <li>Include a written opt-out request with your name and mailing label</li>
       <li>Add a printed opt-out letter generated by our <a href="/tools/letter-generator/" style="color:var(--forest-lite)">Letter Generator</a></li>
     </ul>
     <div class="warn-box">
-      <p><strong>Legal boundary:</strong> Adding heavy objects, bricks, or anything outside the original mailing violates USPS regulations on BRM usage and may result in the piece being treated as non-mailable or returned to you.<sup class="cite">[2]</sup> The effective and legal approach is stuffing it with the sender's own materials and a written opt-out — same financial impact, no postal violations.</p>
+      <p><strong>Legal boundary:</strong> Adding heavy objects, bricks, or anything outside the original mailing violates USPS regulations on BRM usage and may result in the piece being treated as non-mailable or returned to you.<sup class="cite">[2]</sup> The effective and legal approach is stuffing it with the sender's own materials and a written opt-out, same financial impact, no postal violations.</p>
     </div>
 
     <h2>Using BRM as an Opt-Out Tool</h2>
-    <p>Returning the envelope alone does not guarantee opt-out processing — many companies require a specific written request linked to your mailing label. The combination that works: return the BRM envelope with the original junk mail folded inside, plus a written opt-out note or letter that includes your full name and mailing address as it appears on the label.</p>
+    <p>Returning the envelope alone does not guarantee opt-out processing, many companies require a specific written request linked to your mailing label. The combination that works: return the BRM envelope with the original junk mail folded inside, plus a written opt-out note or letter that includes your full name and mailing address as it appears on the label.</p>
 
     <div class="tool-box">
       <div class="tool-box-tag">Free Tool</div>
       <h3>Generate Your Opt-Out Letter</h3>
-      <p>Create a formatted opt-out demand letter in seconds. Professional, Stern, or Maximum Spite — your choice. Print it, fold it, stuff it in the BRM envelope.</p>
+      <p>Create a formatted opt-out demand letter in seconds. Professional, Stern, or Maximum Spite, your choice. Print it, fold it, stuff it in the BRM envelope.</p>
       <div class="tool-box-links">
-        <a href="/tools/letter-generator/" class="tool-box-link">Open Letter Generator →</a>
+        <a href="/tools/letter-generator/" class="tool-box-link">Open Letter Generator</a>
       </div>
     </div>
 
     <h2>When There's No BRM Envelope</h2>
-    <p>Some junk mail — particularly from smaller local businesses, political campaigns, or non-profit solicitations — doesn't include a BRM envelope. In that case you have two options: ignore it, or send them a letter yourself.</p>
-    <p>If you want to send a physical opt-out demand letter without printing it yourself, our <a href="/tools/send-letter/" style="color:var(--forest-lite)">Send a Letter tool</a> lets you enter the company's address and we'll have a formatted letter printed and mailed via USPS First-Class mail for $3.99 — covering print, envelope, and postage through Lob.</p>
-
+    <p>Some junk mail, particularly from smaller local businesses, political campaigns, or non-profit solicitations, doesn't include a BRM envelope. In that case you have two options: ignore it, or send them a letter yourself.</p>
     <h2>Does Returning BRM Mail Actually Stop It?</h2>
-    <p>On its own, returning one envelope rarely triggers immediate removal. What it does do is register a direct opt-out signal at the company — more effective than ignoring the mail, and far more effective than writing "Return to Sender" (which does not work for bulk mail without specific USPS endorsements).</p>
+    <p>On its own, returning one envelope rarely triggers immediate removal. What it does do is register a direct opt-out signal at the company, more effective than ignoring the mail, and far more effective than writing "Return to Sender" (which does not work for bulk mail without specific USPS endorsements).</p>
     <p>For lasting results, combine the BRM return with upstream opt-outs: <a href="https://optoutprescreen.com" target="_blank" rel="nofollow noopener" style="color:var(--forest-lite)">OptOutPrescreen.com</a> for credit card and insurance offers, <a href="https://dmachoice.org" target="_blank" rel="nofollow noopener" style="color:var(--forest-lite)">DMAchoice.org</a> for general marketing mail, and data broker removal for the databases that keep re-selling your address.</p>
 
     <div class="paid-box">
       <div class="paid-box-text">
-        <div class="paid-tag">⭐ Stop It at the Source — Affiliate Link</div>
-        <p><strong>Incogni</strong> removes you from 180+ data broker databases — the upstream source that keeps re-selling your address to new mailers — automatically, every quarter.</p>
-        <div class="paid-box-aff">Affiliate link — we may earn a commission</div>
+        <div class="paid-tag">Stop It at the Source</div>
+        <p><strong>Incogni</strong> removes you from 420+ data broker databases, the upstream source that keeps re-selling your address to new mailers, automatically, every quarter.</p>
+        <div class="paid-box-aff">Affiliate link, we may earn a commission</div>
       </div>
-      <a href="/go/incogni" target="_blank" rel="nofollow noopener" class="paid-box-cta">Try Incogni →</a>
+      <a href="/go/incogni" target="_blank" rel="sponsored nofollow noopener" class="paid-box-cta">See Incogni plans</a>
     </div>
 
   </div>
@@ -323,21 +289,27 @@ footer { border-top: 1px solid var(--rule); margin-top: 80px; padding: 60px 0 40
         <li><a href="/guides/stop-political-junk-mail/">Stop Political Junk Mail</a></li>
         <li><a href="/guides/junk-mail-vs-spam/">Junk Mail vs. Spam</a></li>
         <li><a href="/guides/can-you-recycle-junk-mail/">Can You Recycle Junk Mail?</a></li>
-        <li><a href="/guides/what-is-a-brm-envelope/" style="color:var(--forest);font-weight:600;">↳ What Is a BRM Envelope?</a></li>
+        <li><a href="/guides/what-is-a-brm-envelope/" class="current" aria-current="page">What Is a BRM Envelope?</a></li>
         <li><a href="/guides/junk-mail-statistics/">Junk Mail Statistics (2026 Guide)</a></li>
       </ul>
+      <div class="sidebar-section-label">Paid data removal</div>
+      <div class="side-offer">
+        <p class="side-offer-name">Incogni</p>
+        <p>Automated removal from 420+ data broker sites. About $8 a month, billed annually.</p>
+        <a class="btn" href="/go/incogni" target="_blank" rel="sponsored nofollow noopener">See Incogni plans</a>
+      </div>
+      <div class="side-offer">
+        <p class="side-offer-name">DeleteMe</p>
+        <p>Detailed reports on what was found and removed. 20% off with code PARTNER20.</p>
+        <a class="btn quiet" href="/go/deleteme" target="_blank" rel="sponsored nofollow noopener">Get 20% off DeleteMe</a>
+      </div>
+      <p class="side-offer-note">Affiliate links. We earn a commission at no cost to you.</p>
     <div class="sidebar-section-label" style="margin-top:24px;">Related Tool</div>
-    <div style="background:var(--forest);padding:24px;">
-      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Free Tool</div>
-      <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--white);margin-bottom:8px;">Letter Generator</div>
-      <p style="font-size:12px;color:var(--sage-light);line-height:1.6;margin-bottom:14px;">Generate a formatted opt-out letter to stuff in the BRM envelope. Professional, Stern, or Maximum Spite.</p>
-      <a href="/tools/letter-generator/" style="display:block;background:var(--gold);color:var(--forest);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 16px;text-align:center;text-decoration:none;">Generate Letter →</a>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--rule);border-left:4px solid var(--gold);padding:20px 24px;margin-top:16px;">
-      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Paid — $3.99</div>
-      <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--forest);margin-bottom:8px;">No BRM Envelope?</div>
-      <p style="font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:14px;">We'll print and mail your opt-out letter via USPS First-Class. No printer needed.</p>
-      <a href="/tools/send-letter/" style="display:block;background:var(--forest);color:var(--gold);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 16px;text-align:center;text-decoration:none;">Send a Letter →</a>
+    <div style="background:var(--wash);padding:24px;">
+      <div style="font-family:'Libre Franklin',sans-serif;font-size:13px;color:var(--green);margin-bottom:8px;font-weight:500;">Free Tool</div>
+      <div style="font-family:'Libre Franklin',sans-serif;font-size:17px;color:var(--forest);margin-bottom:8px;font-weight:800;">Letter Generator</div>
+      <p style="font-size:12px;color:var(--forest);line-height:1.6;margin-bottom:14px;">Generate a formatted opt-out letter to stuff in the BRM envelope. Professional, Stern, or Maximum Spite.</p>
+      <a href="/tools/letter-generator/" style="display:block;background:var(--forest);color:#fff;font-family:'Libre Franklin',sans-serif;font-size:13px;padding:10px 16px;text-align:center;text-decoration:none;font-weight:500;">Generate Letter</a>
     </div>
   </div>
 </div>
@@ -348,36 +320,56 @@ footer { border-top: 1px solid var(--rule); margin-top: 80px; padding: 60px 0 40
     <div class="author-info">
       <div class="author-label">Written &amp; maintained by</div>
       <div class="author-name">Damien Schuster</div>
-      <div class="author-title">Privacy advocate &amp; tool builder &middot; Austin, TX</div>
-      <div class="author-desc">Damien built HowToStopJunkMail.org after spending too long trying to stop the same credit card offers arriving every week. He writes guides, builds free opt-out tools, and has strong opinions about how much paper Americans receive against their will. <a href="/about/">Read more &rarr;</a></div>
+      <div class="author-title">Privacy advocate &amp; tool builder, Austin, TX</div>
+      <div class="author-desc">Damien built HowToStopJunkMail.org after spending too long trying to stop the same credit card offers arriving every week. He writes guides, builds free opt-out tools, and has strong opinions about how much paper Americans receive against their will. <a href="/about/">Read more</a></div>
     </div>
   </div>
 </div>
-<footer>
-  <div class="footer-grid">
-    <div class="footer-col"><h4>More Guides</h4><ul>
-      <li><a href="/guides/how-to-stop-junk-mail/">How to Stop Junk Mail</a></li>
-      <li><a href="/guides/return-junk-mail-to-sender/">Return to Sender</a></li>
-      <li><a href="/guides/junk-mail-revenge/">Junk Mail Revenge</a></li>
-      <li><a href="/guides/opt-out-services-compared/">Opt-Out Services</a></li>
-    </ul></div>
-    <div class="footer-col"><h4>Free Tools</h4><ul>
-      <li><a href="/tools/letter-generator/">Letter Generator</a></li>
-      <li><a href="/tools/opt-out-kit/">Opt-Out Kit Generator</a></li>
-      <li><a href="/tools/send-letter/">Send a Letter ($3.99)</a></li>
-      <li><a href="https://optoutprescreen.com" target="_blank" rel="nofollow noopener">OptOutPrescreen</a></li>
-    </ul></div>
-  </div>
-  <div class="citations"><h4>Sources & Citations</h4><ol class="cite-list">
+<div class="citations page-sources"><h2>Sources</h2><ol class="cite-list">
     <li>USPS Business Reply Mail permit requirements, fees, and per-piece charges: <a href="https://pe.usps.com/text/dmm300/507.htm" target="_blank" rel="nofollow noopener">USPS Domestic Mail Manual §507</a></li>
     <li>BRM intended-purpose requirement and mailability rules: <a href="https://pe.usps.com/text/dmm300/507.htm" target="_blank" rel="nofollow noopener">USPS DMM §507</a></li>
   </ol></div>
-  <div class="footer-bottom">
-    <p class="footer-copy">&copy; <script>document.write(new Date().getFullYear())</script> HowToStopJunkMail.org</p>
-    <p class="footer-disclaimer">Incogni and DeleteMe links are affiliate links. We may earn a commission at no cost to you.</p>
-  </div>
-</footer>
 </div>
 
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-logo">HowToStopJunkMail<span>.org</span></p>
+        <p>Free guides and tools for getting off mailing lists, written and maintained by Damien Schuster.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/opt-out-kit/">Opt-out kit</a></li>
+          <li><a href="/tools/identify-mail/">Junk mail identifier</a></li>
+          <li><a href="/tools/mailer-directory/">Mailer directory</a></li>
+          <li><a href="/tools/letter-generator/">Return letter generator</a></li>
+          <li><a href="/tools/savings-calculator/">Savings calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official opt-outs</h2>
+        <ul>
+          <li><a href="https://www.optoutprescreen.com" target="_blank" rel="nofollow noopener">OptOutPrescreen.com</a></li>
+          <li><a href="https://www.dmachoice.org" target="_blank" rel="nofollow noopener">DMAchoice.org</a></li>
+          <li><a href="https://www.catalogchoice.org" target="_blank" rel="nofollow noopener">CatalogChoice.org</a></li>
+          <li><a href="https://consumer.ftc.gov" target="_blank" rel="nofollow noopener">FTC Consumer Advice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/guides/">All guides</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 HowToStopJunkMail.org. Some links are affiliate links, and we earn a commission if you purchase through them at no cost to you. This is an independent resource and is not affiliated with any government agency, credit bureau or data broker.</p>
+  </div>
+</footer>
 </body>
 </html>

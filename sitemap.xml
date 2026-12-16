@@ -55,6 +55,24 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://howtostopjunkmail.org/contact/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://howtostopjunkmail.org/privacy-policy/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://howtostopjunkmail.org/disclaimer/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
   <!-- Guides -->
   <url>
     <loc>https://howtostopjunkmail.org/guides/how-to-stop-junk-mail/</loc>

@@ -41,7 +41,7 @@ function buildSidebarNav(currentSlug) {
     const href  = `/guides/${g.slug}/`;
     const label = g.title;
     if (g.slug === currentSlug) {
-      return `        <li><a href="${href}" style="color:var(--forest);font-weight:600;">↳ ${label}</a></li>`;
+      return `        <li><a href="${href}" class="current" aria-current="page">${label}</a></li>`;
     }
     return `        <li><a href="${href}">${label}</a></li>`;
   });
@@ -264,7 +264,7 @@ function buildGuideCard(g, cardIndex) {
     `        <a href="/guides/${g.slug}/" class="guide-card ${cardClass}">${tag}\n` +
     `          <div class="guide-card-title">${g.title}</div>\n` +
     `          <p class="guide-card-desc">${g.desc}</p>\n` +
-    `          <div class="guide-card-read">Read guide →</div>\n` +
+    `          <div class="guide-card-read">Read guide</div>\n` +
     `        </a>`
   );
 }

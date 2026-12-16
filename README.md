@@ -65,6 +65,13 @@ node build.js --new-guide --data='{"SLUG":"my-guide","TITLE":"My Guide"}'
 3. Run `node build.js`
 4. Commit and push — Vercel deploys automatically
 
+## Styles
+
+- `site.css` is the shared look for every page except the homepage: header, footer, buttons, guide layout, tool layout. It loads after each page's older inline styles, so its rules win.
+- `index.html` carries its own copy of the header and footer styles inline.
+- `shared.css` is the previous stylesheet. Pages still inline parts of it, but nothing links to the file.
+- `privacy-policy/`, `disclaimer/` and `contact/` are plain pages that use `site.css` only.
+
 ## Affiliate links
 
 Affiliate redirects are managed in `vercel.json` under `redirects`. Use `/go/incogni`, `/go/deleteme`, `/go/optery` in guide HTML. To update a destination, edit only `vercel.json`.

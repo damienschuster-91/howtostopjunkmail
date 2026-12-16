@@ -76,6 +76,25 @@ node build.js --new-guide --data='{"SLUG":"my-guide","TITLE":"My Guide"}'
 
 `tools/mailer-directory/index.html` contains a static copy of the company list so search engines can read it without running the script. The page script rebuilds the list from the `MAILERS` array on load, so visitors always see current data. After changing `MAILERS`, refresh the static copy by opening the page in a browser and pasting the contents of `#directory` back into the file.
 
+## Permanent opt-out mailing tool
+
+`/tools/permanent-opt-out/` lets a visitor upload their Permanent Opt-Out Election form, sign it on screen, pay $3.99, and have it printed and mailed.
+
+- `tools/permanent-opt-out/` is the page. Everything before payment happens in the browser (`app.js`, with pdf.js and pdf-lib from `vendor/`).
+- `api/optout-status.js`, `api/optout-checkout.js` and `api/optout-send.js` are Vercel functions with no npm dependencies.
+- The card is only authorized at checkout. It is captured after Lob accepts the letter. If Lob rejects it, the hold is released.
+
+Environment variables (Vercel, Settings, Environment Variables):
+
+| Name | Value |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_...` or `sk_live_...`) |
+| `LOB_API_KEY` | Lob secret key (`test_...` or `live_...`) |
+
+Both keys must be in the same mode. With no keys, or mismatched keys, the page says mailing is not switched on and the pay button stays disabled. With test keys the page shows a test-mode banner, takes Stripe test cards and mails nothing.
+
+Tests: `npm test`. The page is `noindex` and not linked from other pages until the service is live.
+
 ## Affiliate links
 
 Affiliate redirects are managed in `vercel.json` under `redirects`. Use `/go/incogni`, `/go/deleteme`, `/go/optery` in guide HTML. To update a destination, edit only `vercel.json`.

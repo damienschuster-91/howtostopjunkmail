@@ -232,3 +232,14 @@ table.compare tbody th { font-weight: 500; color: var(--soft); width: 24%; }
 table.compare td { font-weight: 500; width: 38%; }
 table.compare tr:last-child td, table.compare tr:last-child th { border-bottom: 0; }
 table.compare .btn { padding: 10px 14px; font-size: 15px; }
+
+/* ── Paid offers: louder treatment ── */
+.btn.pay, a.btn.pay, .content-main a.paid-box-cta, a.paid-box-cta { background: #f2c230; border-color: #f2c230; color: var(--forest); font-weight: 800; }
+.btn.pay:hover, a.btn.pay:hover, .content-main a.paid-box-cta:hover, a.paid-box-cta:hover { background: #ffd95e; border-color: #ffd95e; color: var(--forest); }
+.side-paid { background: var(--forest); border-radius: 10px; padding: 20px 16px 16px; }
+.side-paid img { display: block; width: 130px; height: auto; margin: 0 auto 6px; }
+.side-paid-head { font-family: var(--sans); font-weight: 800; font-size: 18px; line-height: 1.25; color: #fff; margin: 0 0 16px; text-align: center; }
+.side-paid .side-offer, .side-paid .side-offer:first-of-type { border: 0; padding: 16px 16px 18px; }
+.side-paid .side-offer-note { color: #c3d0c6; text-align: center; margin-top: 12px; }
+.paid-box { background: #fdf7e0; border: 0; border-left: 6px solid #f2c230; }
+.paid-tag { color: var(--forest); }

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" role="img" aria-label="A stack of junk mail envelopes on fire.">
+  <style>
+    .f1{animation:fl 1.5s ease-in-out infinite alternate;transform-origin:0 0}
+    .f2{animation:fl 1.1s ease-in-out infinite alternate-reverse;transform-origin:0 0}
+    .f3{animation:fl 1.8s ease-in-out infinite alternate;transform-origin:0 0}
+    .e{animation:up 2.6s linear infinite}
+    .e2{animation-delay:.9s}.e3{animation-delay:1.7s}
+    @keyframes fl{from{transform:scale(1,1) skewX(0)}to{transform:scale(.94,1.09) skewX(-3deg)}}
+    @keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.f1,.f2,.f3,.e{animation:none}.e{opacity:.9}}
+  </style>
+  <ellipse cx="130" cy="192" rx="96" ry="8" fill="#000" opacity=".18"/>
+  <g transform="rotate(-9 110 140)">
+    <rect x="34" y="96" width="160" height="92" rx="4" fill="#f4f1e8" stroke="#b9c1b8" stroke-width="2"/>
+    <path d="M34 98 L114 150 L194 98" fill="none" stroke="#b9c1b8" stroke-width="2"/>
+  </g>
+  <g transform="rotate(5 140 140)">
+    <rect x="52" y="92" width="168" height="98" rx="4" fill="#fff" stroke="#b9c1b8" stroke-width="2"/>
+    <rect x="198" y="100" width="14" height="17" fill="none" stroke="#6d756d" stroke-width="1.5"/>
+    <rect x="62" y="102" width="46" height="4" rx="2" fill="#c9d1c8"/>
+    <rect x="62" y="110" width="34" height="4" rx="2" fill="#c9d1c8"/>
+    <rect x="104" y="140" width="70" height="5" rx="2.5" fill="#8a938a"/>
+    <rect x="104" y="151" width="84" height="5" rx="2.5" fill="#8a938a"/>
+    <rect x="104" y="162" width="56" height="5" rx="2.5" fill="#8a938a"/>
+    <path d="M96 90 C104 98 112 94 120 102 C128 110 138 100 146 108 C156 116 166 104 176 112 C186 118 196 108 206 114 C212 118 218 112 222 108 L222 96 Q222 90 216 90 Z" fill="#2b1d14"/>
+    <path d="M96 91 C104 99 112 95 120 103 C128 111 138 101 146 109 C156 117 166 105 176 113 C186 119 196 109 206 115 C212 119 218 113 222 109" fill="none" stroke="#f08a1c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(120 100) scale(.78)"><g class="f2">
+    <path d="M0 0 C-24 -8 -27 -36 -8 -56 C-9 -43 1 -39 4 -50 C9 -70 0 -82 -3 -92 C24 -74 33 -42 22 -19 C17 -8 9 -2 0 0 Z" fill="#b3261e"/>
+    <path d="M1 -2 C-14 -8 -16 -26 -4 -40 C-3 -30 4 -30 6 -38 C9 -50 5 -58 3 -64 C18 -50 22 -30 15 -15 C12 -7 7 -3 1 -2 Z" fill="#f08a1c"/>
+  </g></g>
+  <g transform="translate(170 110)"><g class="f1">
+    <path d="M0 0 C-24 -8 -27 -36 -8 -56 C-9 -43 1 -39 4 -50 C9 -70 0 -82 -3 -92 C24 -74 33 -42 22 -19 C17 -8 9 -2 0 0 Z" fill="#b3261e"/>
+    <path d="M1 -2 C-14 -8 -16 -26 -4 -40 C-3 -30 4 -30 6 -38 C9 -50 5 -58 3 -64 C18 -50 22 -30 15 -15 C12 -7 7 -3 1 -2 Z" fill="#f08a1c"/>
+    <path d="M2 -3 C-6 -7 -7 -17 0 -25 C1 -19 5 -19 6 -24 C8 -31 6 -36 5 -40 C13 -31 15 -19 11 -10 C9 -6 6 -4 2 -3 Z" fill="#f7d154"/>
+  </g></g>
+  <g transform="translate(208 120) scale(.56)"><g class="f3">
+    <path d="M0 0 C-24 -8 -27 -36 -8 -56 C-9 -43 1 -39 4 -50 C9 -70 0 -82 -3 -92 C24 -74 33 -42 22 -19 C17 -8 9 -2 0 0 Z" fill="#b3261e"/>
+    <path d="M1 -2 C-14 -8 -16 -26 -4 -40 C-3 -30 4 -30 6 -38 C9 -50 5 -58 3 -64 C18 -50 22 -30 15 -15 C12 -7 7 -3 1 -2 Z" fill="#f7d154"/>
+  </g></g>
+  <circle class="e" cx="142" cy="52" r="2.6" fill="#f7d154"/>
+  <circle class="e e2" cx="190" cy="40" r="2" fill="#f08a1c"/>
+  <circle class="e e3" cx="104" cy="60" r="2.2" fill="#f08a1c"/>
+</svg>

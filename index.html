@@ -33,6 +33,7 @@
   --green:  #1f6b45;
   --gold:   #c8a84b;
   --stamp:  #b3261e;
+  --sun:    #f2c230;
   --sans: 'Libre Franklin', 'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
@@ -145,6 +146,34 @@ sup a { text-decoration: none; padding: 0 1px; }
 .pick .code { font-weight: 800; background: var(--wash); border: 1px dashed var(--green); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
 .pick .btn { margin-top: auto; text-align: center; }
 .disclosure { margin: 22px 0 0; max-width: 60em; }
+/* Paid band */
+.band.paid { background: var(--forest); color: #e6ede7; border-top: 0; }
+.band.paid + .band { border-top: 0; }
+.band.paid h2 { color: #fff; max-width: 17em; }
+.band.paid .lede { color: #e6ede7; max-width: 36em; }
+.band.paid .lede a, .band.paid .disclosure a { color: var(--sun); }
+.paid-top { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px 56px; align-items: center; }
+.burn { width: 260px; height: auto; display: block; }
+.versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 40px; border: 1px solid #47634f; border-radius: 10px; overflow: hidden; }
+.versus > div { padding: 24px 30px 26px; }
+.versus .plus { background: #24503a; border-left: 4px solid var(--sun); }
+.versus h3 { color: #fff; font-size: 19px; }
+.versus .plus h3 { color: var(--sun); }
+.versus ul { margin: 12px 0 0; padding: 0 0 0 20px; font-family: var(--sans); font-weight: 500; font-size: 16px; line-height: 1.45; }
+.versus li { padding: 4px 0; }
+.band.paid .picks { margin-top: 24px; }
+.band.paid .pick { color: var(--ink); border: 0; padding: 0 30px 32px; overflow: hidden; }
+.band.paid .pick.lead { border: 0; box-shadow: 0 0 0 4px var(--sun); }
+.pick .deal { margin: 0 -30px 24px; padding: 11px 30px; background: var(--sun); color: var(--forest); font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 1.35; }
+.pick .deal .code { background: #fff; border-color: var(--forest); }
+.pick .price { margin: 14px 0 0; font-family: var(--sans); font-weight: 600; font-size: 18px; color: var(--forest); }
+.pick .price strong { font-weight: 800; font-size: 44px; letter-spacing: -0.03em; line-height: 1; }
+.pick .price span { display: block; font-weight: 500; font-size: 14px; color: var(--soft); margin-top: 4px; }
+.band.paid .pick dl { margin-top: 20px; }
+.btn.pay { background: var(--sun); border-color: var(--sun); color: var(--forest); font-weight: 800; font-size: 18px; padding-top: 16px; padding-bottom: 16px; }
+.btn.pay:hover { background: #ffd95e; border-color: #ffd95e; color: var(--forest); }
+.band.paid .disclosure { color: #c3d0c6; }
+
 
 /* Tools and guides */
 .rows { list-style: none; margin: 34px 0 0; padding: 0; border-top: 2px solid var(--forest); }
@@ -193,6 +222,10 @@ sup a { text-decoration: none; padding: 0 1px; }
   .forms .terms { grid-column: 2; margin-top: 10px; }
   .after-forms { grid-template-columns: 1fr; }
   .picks { grid-template-columns: 1fr; }
+  .paid-top { grid-template-columns: 1fr; }
+  .burn { width: 190px; order: -1; }
+  .versus { grid-template-columns: 1fr; }
+  .versus .plus { border-left: 0; border-top: 4px solid var(--sun); }
   .rows li { grid-template-columns: 1fr; }
   .guide-cols { grid-template-columns: 1fr; gap: 30px; }
   .quotes { grid-template-columns: 1fr; gap: 28px; }
@@ -204,6 +237,9 @@ sup a { text-decoration: none; padding: 0 1px; }
   .site-nav { gap: 6px 18px; }
   .pick { padding: 24px 22px 26px; }
   .pick.lead { padding: 23px 21px 25px; }
+  .band.paid .pick { padding: 0 22px 26px; }
+  .pick .deal { margin: 0 -22px 20px; padding: 10px 22px; }
+  .versus > div { padding: 20px 22px 22px; }
   .pick dl div { grid-template-columns: 1fr; gap: 2px; }
   .foot-grid { grid-template-columns: 1fr; }
 }
@@ -334,38 +370,62 @@ sup a { text-decoration: none; padding: 0 1px; }
   </div>
 </section>
 
-<section class="band" id="paid">
+<section class="band paid" id="paid">
   <div class="wrap">
-    <h2>The mail that keeps coming is a data broker problem</h2>
-    <div class="read">
-      <p class="lede">Data brokers compile your name and address, sell them to mailers, and often list you again after you opt out. Incogni estimates that opting out of every broker by hand takes 304 hours.<sup><a href="#src-5">5</a></sup> Two subscription services do it for you. Here is how they differ.</p>
+    <div class="paid-top">
+      <div>
+        <h2>Free forms stop the mail. Paid services delete the data behind it.</h2>
+        <p class="lede">The three forms above work well, and you should do them first. What they cannot do is touch the data brokers who hold your name and address, sell them to mailers, and often list you again after you opt out. Incogni estimates that opting out of every broker by hand takes 304 hours.<sup><a href="#src-5">5</a></sup> Two subscription services do it for you.</p>
+      </div>
+      <img class="burn" src="/burning-mail.svg" alt="A stack of junk mail envelopes on fire." width="260" height="210">
+    </div>
+
+    <div class="versus">
+      <div>
+        <h3>What the free forms do</h3>
+        <ul>
+          <li>Tell the credit bureaus, the marketing trade group and catalog companies to stop mailing you</li>
+          <li>Cut most junk mail within 30 to 90 days</li>
+          <li>Leave your details in data broker files, where they keep getting resold</li>
+        </ul>
+      </div>
+      <div class="plus">
+        <h3>What paid removal adds</h3>
+        <ul>
+          <li>Sends removal requests to hundreds of data brokers on your behalf</li>
+          <li>Repeats them all year, because brokers relist people</li>
+          <li>Shows you which brokers had your details and which have removed them</li>
+        </ul>
+      </div>
     </div>
 
     <div class="picks">
       <article class="pick lead">
+        <p class="deal">Code <span class="code">HDAY26</span>: $86.29 the first year, until January 1</p>
         <p class="verdict">The cheaper of the two, and fully automated</p>
         <h3>Incogni</h3>
+        <p class="price"><strong>$7.99</strong> a month <span>billed as $95.88 a year for one person</span></p>
         <p class="why">Sends removal requests on your behalf and keeps repeating them, which matters because brokers relist people.</p>
         <dl>
           <div><dt>Coverage</dt><dd>420+ data broker sites with automated removals</dd></div>
           <div><dt>Reports</dt><dd>Monthly progress reports, plus a phone app to track removals</dd></div>
-          <div><dt>Price</dt><dd><strong>$95.88 a year</strong> for one person, about $8 a month. Through January 1, 2027, code <span class="code">HDAY26</span> makes the first year $86.29.</dd></div>
           <div><dt>Refunds</dt><dd>30-day money-back guarantee</dd></div>
         </dl>
-        <a class="btn" href="/go/incogni" target="_blank" rel="sponsored nofollow noopener">See Incogni plans</a>
+        <a class="btn pay" href="/go/incogni" target="_blank" rel="sponsored nofollow noopener">See Incogni plans</a>
       </article>
 
       <article class="pick">
+        <p class="deal">Code <span class="code">PARTNER20</span> takes 20% off the regular $129</p>
         <p class="verdict">Shows you exactly what was found and removed</p>
         <h3>DeleteMe</h3>
+        <p class="price"><strong>$8.60</strong> a month <span>billed as $103.20 the first year for one person</span></p>
         <p class="why">DeleteMe's staff search for your listings and remove them, then send you a detailed report of what they found.</p>
         <dl>
           <div><dt>Coverage</dt><dd>DeleteMe lists more than 750 data brokers it removes from</dd></div>
           <div><dt>Reports</dt><dd>First detailed report within 7 days, with live chat support from privacy advisors</dd></div>
-          <div><dt>Price</dt><dd><strong>$103.20 the first year</strong> for one person with code <span class="code">PARTNER20</span>, which is 20% off the regular $129.</dd></div>
           <div><dt>Refunds</dt><dd>Money-back guarantee</dd></div>
         </dl>
-        <a class="btn quiet" href="/go/deleteme" target="_blank" rel="sponsored nofollow noopener">Get 20% off DeleteMe</a>
+        <a class="btn pay" href="/go/deleteme" target="_blank" rel="sponsored nofollow noopener">Get 20% off DeleteMe</a>
       </article>
     </div>
 
